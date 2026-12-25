@@ -8,7 +8,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 :root{--bg:#f5f2eb;--card:#fff;--ink:#1a1814;--muted:#7a7369;--accent:#2d6a4f;--accent2:#e07a3a;--danger:#c0392b;--ersatz-c:#888;--border:#ddd8ce;--shadow:0 2px 16px rgba(0,0,0,.07);}
 *{box-sizing:border-box;margin:0;padding:0;}
@@ -19,28 +18,14 @@ header h1{font-family:'DM Serif Display',serif;font-size:1.75rem;flex:1;}
 .btn{padding:9px 22px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.83rem;font-weight:600;cursor:pointer;border:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;}
 .btn-primary{background:var(--ink);color:#fff;} .btn-primary:disabled{background:var(--border);color:var(--muted);cursor:not-allowed;}
 .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--border);}
-.btn-accent{background:var(--accent);color:#fff;}
-.btn-danger{background:var(--danger);color:#fff;}
 .btn-sm{padding:6px 14px;font-size:.78rem;}
 .card{background:var(--card);border-radius:16px;border:1px solid var(--border);padding:26px 30px;margin-bottom:16px;box-shadow:var(--shadow);}
 .card-title{font-family:'DM Serif Display',serif;font-size:1.3rem;margin-bottom:4px;}
 .card-sub{color:var(--muted);font-size:.84rem;margin-bottom:20px;line-height:1.5;}
 
 /* VIEWS */
-#view-student,#view-admin{display:none;}
-#view-login{display:none;min-height:100vh;align-items:center;justify-content:center;}
-#view-student.active,#view-admin.active{display:block;}
-#view-login.active{display:flex;}
-
-/* LOGIN */
-.login-card{background:var(--card);border-radius:20px;border:1px solid var(--border);padding:44px 36px;box-shadow:var(--shadow);width:340px;text-align:center;}
-.login-card h2{font-family:'DM Serif Display',serif;font-size:1.5rem;margin-bottom:4px;}
-.login-card p{color:var(--muted);font-size:.83rem;margin-bottom:24px;}
-.login-inp{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:1rem;text-align:center;letter-spacing:4px;outline:none;margin-bottom:12px;}
-.login-inp:focus{border-color:var(--accent);}
-.login-inp.error{border-color:var(--danger);animation:shake .3s;}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.login-err{color:var(--danger);font-size:.78rem;min-height:18px;margin-bottom:10px;}
+#view-student{display:none;}
+#view-student.active{display:block;}
 
 /* STUDENT */
 .steps-bar{background:#fff;border-bottom:1px solid var(--border);}
@@ -55,12 +40,6 @@ main.smain{max-width:1200px;margin:0 auto;padding:28px 20px 80px;}
 .class-btn{flex:1;padding:20px 14px;border:2px solid var(--border);border-radius:12px;background:#fff;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:600;color:var(--ink);display:flex;align-items:center;justify-content:center;text-align:center;}
 .class-btn.selected{border-color:var(--accent);background:#f0f7f4;color:var(--accent);}
 .slider-group{display:flex;flex-direction:column;gap:26px;}
-.slider-poles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px;}
-.pole{font-size:.79rem;line-height:1.4;color:var(--muted);transition:color .2s,font-weight .2s;display:flex;align-items:flex-start;gap:7px;}
-.pole.right{text-align:right;flex-direction:row-reverse;}
-.pole .emoji{font-size:1.4rem;flex-shrink:0;}
-.pole.active-left{color:var(--accent);font-weight:600;}
-.pole.active-right{color:var(--accent2);font-weight:600;}
 input[type=range]{-webkit-appearance:none;width:100%;height:6px;border-radius:3px;outline:none;cursor:pointer;}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:grab;}
 .section-label{font-size:.67rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin:22px 0 9px;display:flex;align-items:center;gap:8px;}
@@ -70,8 +49,6 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 .course-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:10px 0 0 10px;background:var(--muted);}
 .course-card.primary-sel{border-color:var(--cat-color,var(--accent));background:var(--cat-bg,#f0f7f4);}
 .course-card.ersatz-sel{border-color:var(--ersatz-c)!important;background:#f5f5f5!important;}
-.course-match{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0;color:white;}
-.match-high{background:var(--accent);} .match-mid{background:#8db48e;} .match-low{background:#ccc;color:#666;}
 .tipp{display:inline-block;margin-top:6px;padding:4px 9px;border-radius:10px;background:#e3f0e9;color:#1f4d39;border:1px solid #b9d6c7;font-size:.72rem;font-weight:600;line-height:1.35;}
 .tipp-info{font-size:.8rem;line-height:1.5;background:#eef5f1;border:1px solid #cfe3d8;border-radius:10px;padding:11px 14px;margin-bottom:14px;}
 .frage{border:1.5px solid var(--border);border-radius:12px;padding:12px;}
@@ -135,133 +112,20 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 .summary-table td:first-child{white-space:nowrap;}
 .summary-table tr.cat-first td{border-top:1px solid #f0ede7;}
 .summary-table tr:last-child td{border-bottom:none;}
-.cat-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;flex-shrink:0;}
-.sign-row{display:flex;gap:28px;margin-top:26px;padding-top:18px;border-top:1px solid var(--border);}
-.sign-field{flex:1;}
-.sign-line{border-bottom:1px solid var(--ink);margin-bottom:6px;height:48px;}
-.sign-label{font-size:.69rem;color:var(--muted);}
 
-/* ADMIN */
-.admin-toolbar{background:#fff;border-bottom:1px solid var(--border);padding:10px 0;}
-.admin-toolbar-inner{max-width:1200px;margin:0 auto;padding:0 22px;display:flex;gap:9px;align-items:center;flex-wrap:wrap;}
-.atoolbar-right{margin-left:auto;display:flex;gap:8px;}
-.tab-bar{display:flex;border-bottom:2px solid var(--border);margin-bottom:22px;}
-.tab-btn{padding:9px 20px;font-size:.82rem;font-weight:600;cursor:pointer;background:none;border:none;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px;}
-.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent);}
-main.amain{max-width:1200px;margin:0 auto;padding:26px 22px 80px;}
-.filter-bar{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;}
-.filter-btn{padding:5px 14px;border-radius:20px;font-size:.75rem;font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:#fff;color:var(--muted);}
-.filter-btn.active{background:var(--ink);color:#fff;border-color:var(--ink);}
-.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border);box-shadow:var(--shadow);}
-table.atable{width:100%;border-collapse:collapse;background:#fff;}
-@media(min-width:701px){#atab-kurse table.atable{min-width:900px;}}
-@media(max-width:700px){.dim-txt-col{display:none;}}
-table.atable thead th{background:#f8f7f4;padding:10px 11px;text-align:left;font-size:.68rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--border);white-space:nowrap;}
-table.atable thead th.sortable{cursor:pointer;user-select:none;}
-table.atable thead th .sort-icon{margin-left:4px;opacity:.4;font-size:.7rem;}
-table.atable thead th.sort-asc .sort-icon::after{content:'↑';opacity:1;}
-table.atable thead th.sort-desc .sort-icon::after{content:'↓';opacity:1;}
-table.atable thead th:not(.sort-asc):not(.sort-desc) .sort-icon::after{content:'↕';}
-table.atable tbody tr{border-bottom:1px solid #f0ede7;}
-table.atable tbody tr:last-child{border-bottom:none;}
-table.atable tbody tr.inactive{opacity:.42;}
-table.atable td{padding:9px 11px;font-size:.83rem;vertical-align:middle;}
-.cat-badge{display:inline-block;font-size:.64rem;font-weight:700;padding:3px 7px;border-radius:20px;white-space:normal;word-break:break-word;max-width:100%;}
-.tog{position:relative;width:34px;height:19px;cursor:pointer;display:inline-block;flex-shrink:0;}
-.tog input{opacity:0;width:0;height:0;}
-.tog-sl{position:absolute;inset:0;background:#ccc;border-radius:20px;transition:.2s;}
-.tog-sl::before{content:'';position:absolute;width:13px;height:13px;left:3px;top:3px;background:white;border-radius:50%;transition:.2s;}
-.tog input:checked+.tog-sl{background:var(--accent);}
-.tog input:checked+.tog-sl::before{transform:translateX(15px);}
-.lekt-inp{width:48px;border:1.5px solid var(--border);border-radius:6px;padding:4px 5px;font-size:.82rem;text-align:center;font-family:'DM Sans',sans-serif;outline:none;}
-.act-btn{background:none;border:none;cursor:pointer;padding:4px 6px;border-radius:6px;font-size:.95rem;color:var(--muted);}
-.dim-cell{display:flex;flex-direction:column;gap:4px;min-width:260px;}
-.dim-row{display:flex;align-items:center;gap:5px;font-size:.67rem;}
-.dim-row .dkey-l{width:52px;flex-shrink:0;color:var(--muted);text-align:right;font-size:.64rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.dim-row .dkey-r{width:52px;flex-shrink:0;color:var(--muted);font-size:.64rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.dim-row input[type=range]{flex:1;min-width:80px;height:4px;-webkit-appearance:none;border-radius:2px;outline:none;cursor:pointer;}
-.dim-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:50%;background:var(--accent);border:1px solid #fff;cursor:pointer;}
-.dim-val{display:none;}
-.settings-card{background:var(--card);border-radius:12px;border:1px solid var(--border);padding:20px 22px;margin-bottom:16px;}
-.settings-card h2{font-family:'DM Serif Display',serif;font-size:1.05rem;margin-bottom:13px;}
-.srow{display:flex;align-items:center;gap:12px;margin-bottom:9px;flex-wrap:wrap;}
-.srow label:not(.tog){font-size:.82rem;font-weight:500;min-width:190px;}
-.srow input[type=number]{width:66px;border:1.5px solid var(--border);border-radius:7px;padding:6px 9px;font-size:.875rem;font-family:'DM Sans',sans-serif;outline:none;}
-.srow input[type=text],.srow input[type=password]{flex:1;min-width:160px;border:1.5px solid var(--border);border-radius:7px;padding:6px 9px;font-size:.875rem;font-family:'DM Sans',sans-serif;outline:none;}
-/* KATEGORIEN CONFIG */
-.kat-inp{border:1.5px solid var(--border);border-radius:6px;padding:5px 9px;font-family:'DM Sans',sans-serif;font-size:.84rem;outline:none;}
-.kat-inp:focus{border-color:var(--accent);}
-.kat-inp-sm{width:52px;}
-.kat-color-inp{width:40px;height:30px;border:1.5px solid var(--border);border-radius:6px;cursor:pointer;padding:2px;}
-.kat-row{background:#fff;padding:9px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #f0ede7;}
-.kat-row:last-child{border-bottom:none;}
-/* KAT RESPONSIVE LIST */
-.kat-row{background:#fff;border:1px solid var(--border);border-radius:10px;padding:11px 14px;display:flex;align-items:center;gap:10px;}
-.kat-inp{border:1.5px solid var(--border);border-radius:6px;padding:5px 9px;font-family:'DM Sans',sans-serif;font-size:.84rem;outline:none;}
-.kat-inp:focus{border-color:var(--accent);}
-.kat-inp-sm{width:52px;}
-.kat-color-inp{width:36px;height:28px;border:1.5px solid var(--border);border-radius:6px;cursor:pointer;padding:2px;flex-shrink:0;}
-/* CLASS RULES: 3 cols if space, else 1 col */
-.class-rules-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
-@media(max-width:680px){.class-rules-grid{grid-template-columns:1fr;}}
-.class-rule-box{border:1.5px solid var(--border);border-radius:10px;padding:14px;}
-.class-rule-box h3{font-size:.85rem;font-weight:700;margin-bottom:10px;}
-.rule-row{display:flex;align-items:center;gap:8px;margin-bottom:7px;font-size:.82rem;}
-.rule-row label:not(.tog){flex:1;}
-.rule-row .tog{width:34px!important;flex-shrink:0;flex-grow:0;}
-.rule-row input[type=number]{width:52px;border:1.5px solid var(--border);border-radius:6px;padding:4px 7px;font-family:'DM Sans',sans-serif;font-size:.84rem;outline:none;}
-/* CONFIRM */
-.confirm-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .18s;}
-.confirm-bg.open{opacity:1;pointer-events:all;}
-.confirm-box{background:#fff;border-radius:14px;padding:28px 28px 22px;width:380px;max-width:92vw;box-shadow:0 8px 40px rgba(0,0,0,.22);}
-.confirm-box h3{font-family:'DM Serif Display',serif;font-size:1.1rem;margin-bottom:8px;}
-.confirm-box p{font-size:.84rem;color:var(--muted);margin-bottom:20px;line-height:1.5;}
-.confirm-btns{display:flex;gap:10px;justify-content:flex-end;}
 /* MODAL */
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s;}
 .modal-bg.open{opacity:1;pointer-events:all;}
 .modal{background:#fff;border-radius:16px;padding:30px;width:620px;max-width:95vw;max-height:90vh;overflow-y:auto;box-shadow:0 8px 48px rgba(0,0,0,.2);transform:translateY(10px);transition:transform .2s;}
 .modal-bg.open .modal{transform:translateY(0);}
 .modal h2{font-family:'DM Serif Display',serif;font-size:1.25rem;margin-bottom:18px;}
-.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
-.ffull{grid-column:1/-1;}
-.fg{display:flex;flex-direction:column;gap:4px;}
-.fg label{font-size:.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
-.fg input,.fg select,.fg textarea{border:1.5px solid var(--border);border-radius:8px;padding:8px 11px;font-family:'DM Sans',sans-serif;font-size:.875rem;color:var(--ink);background:#fff;outline:none;}
-.fg textarea{resize:vertical;min-height:66px;}
-.mdims{grid-column:1/-1;margin-top:4px;}
-.mdims h3{font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:11px;}
-.mdr{display:grid;grid-template-columns:80px 1fr 80px 24px;align-items:center;gap:8px;margin-bottom:9px;}
-.mdr .mlabel{font-size:.78rem;color:var(--muted);text-align:right;}
-.mdr .mpoles input[type=range]{width:100%;height:8px;-webkit-appearance:none;border-radius:4px;outline:none;cursor:pointer;display:block;background:linear-gradient(to right,var(--accent) 0%,var(--accent) 40%,var(--border) 40%);}
-.mdr .mpoles input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.2);cursor:pointer;}
-.mdr .mpr{font-size:.78rem;color:var(--muted);}
-.mdr .mnum{display:none;}
 .modal-footer{display:flex;gap:9px;justify-content:flex-end;margin-top:22px;}
-.toast{position:fixed;bottom:24px;right:24px;background:var(--ink);color:#fff;padding:11px 18px;border-radius:10px;font-size:.83rem;font-weight:500;opacity:0;transform:translateY(7px);transition:all .22s;z-index:300;pointer-events:none;}
-.toast.show{opacity:1;transform:translateY(0);}
 @media(max-width:700px){
-  #atab-kurse .table-wrap{display:none;}
-  .kurs-cards{display:flex;flex-direction:column;gap:10px;}
-  .btn-label{display:none;}
-  .btn-icon{display:inline;}
   header h1{font-size:1.2rem;}
   .header-inner{padding:0 14px;}
-  .admin-toolbar-inner{padding:0 14px;}
-  .dim-txt-col{display:none;}
 }
-@media(min-width:701px){
-  .kurs-cards{display:none;}
-  .btn-icon{display:none;}
-}
-.kurs-card-item{background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;}
-.kurs-card-item.inactive{opacity:.45;}
-.kurs-card-top{display:flex;align-items:center;gap:10px;}
-.kurs-card-name{font-weight:600;font-size:.9rem;flex:1;}
-.kurs-card-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.78rem;color:var(--muted);}
-.kurs-card-actions{display:flex;gap:6px;margin-left:auto;}
 @media print{
-  #view-admin,#view-login,.steps-bar,.btn-row,.no-print,.student-form,#screen-class,#screen-slider,#screen-select{display:none!important;}
+  .steps-bar,.btn-row,.no-print,.student-form,#screen-class,#screen-slider,#screen-select{display:none!important;}
   #view-student.active{display:block!important;}
   #screen-summary{display:block!important;}
   body{background:white;}
@@ -271,26 +135,12 @@ table.atable td{padding:9px 11px;font-size:.83rem;vertical-align:middle;}
 </head>
 <body>
 
-<!-- LOGIN -->
-<div id="view-login">
-  <div class="login-card">
-    <div style="font-size:1.8rem;margin-bottom:6px">🔐</div>
-    <h2>Administration</h2>
-    <p>Kursverwaltung – Login</p>
-    <input class="login-inp" type="password" id="pw-inp" placeholder="Passwort" onkeydown="if(event.key==='Enter')tryLogin()">
-    <div class="login-err" id="login-err"></div>
-    <button class="btn btn-primary" style="width:100%" onclick="tryLogin()">Anmelden</button>
-    <button class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="showView('student')">Zur Kurswahl</button>
-  </div>
-</div>
-
 <!-- STUDENT -->
 <div id="view-student">
   <header>
     <div class="header-inner">
       <h1 id="s-title">Kurswahl 2026/27</h1>
       <button id="btn-restart" class="btn btn-ghost btn-sm" style="color:#888;border-color:#555;font-size:.72rem;display:none" onclick="if(confirm('Möchtest du wirklich neu starten? Die aktuelle Kurswahl geht verloren.')){window.onbeforeunload=null;sessionStorage.removeItem('kw_welcomed');window.location.href=window.location.href.split('#')[0];}" title="Neu starten">↺</button>
-      <button class="btn btn-ghost btn-sm" style="color:#888;border-color:#555;font-size:.72rem" onclick="if(currentStep>=2&&!confirm('Möchtest du wirklich zum Admin-Bereich? Die aktuelle Kurswahl geht verloren.'))return;window.onbeforeunload=null;showView('login')" title="Administration">⚙</button>
     </div>
   </header>
   <div class="steps-bar">
@@ -340,7 +190,6 @@ table.atable td{padding:9px 11px;font-size:.83rem;vertical-align:middle;}
         <table class="summary-table" id="sum-table-frei" style="display:none;margin-top:16px"></table>
         <div id="confirm-box" style="background:#f0f7f4;border-radius:10px;padding:13px 15px;font-size:.81rem;color:#2e7d32;border:1px solid #c8e6c9"></div>
         <div id="hinweis-box" style="background:#fff3f3;border-radius:10px;padding:13px 15px;font-size:.81rem;color:#b71c1c;border:1px solid #ffcdd2;margin-top:8px;display:none"></div>
-        <div class="sign-row no-print" style="display:none"></div>
       </div>
       <div class="btn-row no-print"><button class="btn btn-ghost" onclick="sGoTo(3)">Zurück</button><button class="btn btn-primary" id="btn-pdf" onclick="generatePDF()" disabled>PDF speichern</button></div>
     </div>
@@ -355,174 +204,6 @@ table.atable td{padding:9px 11px;font-size:.83rem;vertical-align:middle;}
     <button class="btn btn-primary" style="width:100%" onclick="closeWelcome()">Los geht's</button>
   </div>
 </div>
-<div id="view-admin">
-  <header>
-    <div class="header-inner">
-      <h1>Administration</h1>
-      <span style="font-size:.82rem;color:#999;font-weight:300" class="btn-label" id="a-sj-label"></span>
-      <button class="btn btn-ghost btn-sm" style="color:#aaa;border-color:#555" onclick="showView('student')"><span class="btn-label">Kurswahl</span><span class="btn-icon">←</span></button>
-      <button class="btn btn-ghost btn-sm" style="color:#aaa;border-color:#555" onclick="logout()"><span class="btn-label">Abmelden</span><span class="btn-icon">✕</span></button>
-    </div>
-  </header>
-  <div class="admin-toolbar">
-    <div class="admin-toolbar-inner">
-      <div class="tab-bar" style="border:none;margin:0;flex-shrink:0">
-        <button class="tab-btn active" onclick="showATab('settings',this)"><span class="btn-label">Allgemein</span><span class="btn-icon">Allg.</span></button>
-        <button class="tab-btn" onclick="showATab('kategorien',this)"><span class="btn-label">Kategorien</span><span class="btn-icon">Kat.</span></button>
-        <button class="tab-btn" onclick="showATab('kurse',this)"><span class="btn-label">Kurse</span><span class="btn-icon">Kurse</span></button>
-      </div>
-      <div class="atoolbar-right">
-        <button class="btn btn-ghost btn-sm" id="btn-word" style="display:none" onclick="exportKursePDF()">📄 <span class="btn-label">PDF Kurse</span></button>
-        <button class="btn btn-accent btn-sm" id="btn-new-kurs" style="display:none" onclick="openModal(null)">+ <span class="btn-label">Neuer Kurs</span></button>
-      </div>
-    </div>
-  </div>
-  <main class="amain">
-    <!-- KURSE TAB -->
-    <div id="atab-kurse" style="display:none">
-      <div class="filter-bar" id="filter-bar"></div>
-      <div class="table-wrap">
-        <table class="atable">
-          <thead><tr>
-            <th>Aktiv</th>
-            <th class="sortable" onclick="sortTable('name',this)">Kursname<span class="sort-icon"></span></th>
-            <th class="sortable" style="width:140px" onclick="sortTable('katId',this)">Kategorie<span class="sort-icon"></span></th>
-            <th>Klassen</th>
-            <th class="sortable" onclick="sortTable('lekt',this)">Lektionen<span class="sort-icon"></span></th>
-            <th>Voraussetzung</th>
-            <th>Kurzbeschreibung</th>
-            <th>Vollständige Beschreibung</th>
-            <th style="text-align:center">Passung-Profil</th>
-            <th></th>
-          </tr></thead>
-          <tbody id="kurs-tbody"></tbody>
-        </table>
-      </div>
-      <div class="kurs-cards" id="kurs-cards"></div>
-    </div>
-
-    <!-- KATEGORIEN TAB -->
-    <div id="atab-kategorien" style="display:none">
-      <div class="settings-card">
-        <h2>Kategorien</h2>
-        <p style="font-size:.82rem;color:var(--muted);margin-bottom:16px">Lege Kategorien fest. <strong>Pos.</strong> bestimmt die Sortierung (kleinere Zahl = weiter oben).</p>
-        <div class="table-wrap" style="margin-bottom:14px">
-          <table class="atable" style="min-width:380px">
-            <thead><tr>
-              <th style="width:50px">Aktiv</th>
-              <th style="width:60px">Pos.</th>
-              <th>Bezeichnung</th>
-              <th style="width:50px">Farbe</th>
-              <th style="width:36px"></th>
-            </tr></thead>
-            <tbody id="kat-list"></tbody>
-          </table>
-        </div>
-        <button class="btn btn-accent btn-sm" onclick="addKat()">+ Neue Kategorie</button>
-      </div>
-      <div class="settings-card">
-        <h2>Schieberegler</h2>
-        <p style="font-size:.82rem;color:var(--muted);margin-bottom:16px">Lege fest welche Schieberegler in der Kurswahl angezeigt werden. Deaktivierte Schieberegler fliessen nicht in die Passung-Berechnung ein.</p>
-        <div class="table-wrap" style="margin-bottom:14px">
-          <table class="atable" style="min-width:500px">
-            <thead><tr>
-              <th style="width:50px">Aktiv</th>
-              <th>Linker Pol</th>
-              <th class="dim-txt-col">Linker Satz</th>
-              <th>Rechter Pol</th>
-              <th class="dim-txt-col">Rechter Satz</th>
-              <th style="width:36px"></th>
-            </tr></thead>
-            <tbody id="dims-tbody"></tbody>
-          </table>
-        </div>
-        <button class="btn btn-accent btn-sm" onclick="addDim()">+ Neuer Schieberegler</button>
-      </div>
-      <div class="settings-card">
-        <h2>Kategorietyp pro Klasse</h2>
-        <p style="font-size:.82rem;color:var(--muted);margin-bottom:16px">Lege fest ob eine Kategorie für jede Klasse <strong>Pflicht</strong> (1 Kurs muss gewählt werden) oder <strong>Frei</strong> (zählt zu den freien Kursen) ist.</p>
-        <div class="class-rules-grid" id="class-rules-grid"></div>
-      </div>
-      <div class="settings-card">
-        <h2>Freie Kurse – Mindestanzahl</h2>
-        <p style="font-size:.82rem;color:var(--muted);margin-bottom:16px">Wie viele freie Kurse müssen pro Klasse mindestens gewählt werden – getrennt nach Hauptwahl und Ersatzwahl.</p>
-        <div class="class-rules-grid" id="frei-rules-grid"></div>
-      </div>
-    </div>
-
-    <!-- SETTINGS TAB -->
-    <div id="atab-settings" style="display:none">
-      <div class="settings-card">
-        <h2>Allgemein</h2>
-        <div class="srow"><label>Titel (Kurswahl-Seite)</label><input type="text" id="set-titel" oninput="saveSetting('titel',this.value)"></div>
-        <div class="srow"><label>Schuljahr</label><input type="text" id="set-sj" oninput="saveSetting('schuljahr',this.value)"></div>
-        <div class="srow"><label>Schulname</label><input type="text" id="set-sn" oninput="saveSetting('schulname',this.value)"></div>
-        <div class="srow"><label>URL der Datei</label><input type="text" id="set-url" placeholder="z.B. https://schule.ch/tools/kurswahl.html" oninput="saveSetting('baseUrl',this.value)"></div>
-        <div class="srow"><label>Abgabetext</label><input type="text" id="set-abgabe-text" placeholder="Abgabetext..." oninput="saveSetting('abgabeText',this.value)"></div>
-        <div class="srow"><label>Hinweistext (rot)</label><input type="text" id="set-hinweis-text" placeholder="Hinweistext..." oninput="saveSetting('hinweisText',this.value)"></div>
-        <div class="srow"><label>Willkommenstext</label><textarea id="set-welcome-text" rows="4" style="width:100%;font-family:'DM Sans',sans-serif;font-size:.83rem;border:1.5px solid var(--border);border-radius:8px;padding:8px;resize:vertical" oninput="saveSetting('welcomeText',this.value)" placeholder="Willkommenstext..."></textarea></div>
-      </div>
-      <div class="settings-card">
-        <h2>Klassenauswahl</h2>
-        <p style="font-size:.82rem;color:var(--muted);margin-bottom:14px">Lege fest welche Klassen aktiv sind und wie ihre Bezeichnung lautet.</p>
-        <div id="klassen-config"></div>
-      </div>
-      <div class="settings-card">
-        <h2>Konfiguration exportieren</h2>
-        <p style="font-size:.82rem;color:var(--muted);margin-bottom:14px">Exportiere alle Einstellungen als JSON-Datei und lade sie auf deinen Server hoch. Trage die URL hier ein – so laden alle Schülerinnen und Schüler automatisch die aktuelle Konfiguration.</p>
-        <div class="srow"><label>Konfigurations-URL</label><input type="text" id="set-config-url" placeholder="z.B. https://schule.ch/tools/kurswahl-config.json" oninput="saveSetting('configUrl',this.value)"></div>
-        <div style="margin-top:12px">
-          <button class="btn btn-ghost btn-sm" onclick="exportJSON()">⬇ Export JSON</button>
-        </div>
-      </div>
-      <div class="settings-card">
-        <h2>Passwort ändern</h2>
-        <div class="srow">
-          <label>Neues Passwort</label>
-          <input type="password" id="set-pw1" placeholder="Neues Passwort">
-          <input type="password" id="set-pw2" placeholder="Bestätigen">
-          <button class="btn btn-ghost btn-sm" onclick="changePw()">Ändern</button>
-        </div>
-        <div id="pw-msg" style="font-size:.79rem;margin-top:4px"></div>
-      </div>
-      <div class="settings-card" style="border-color:#fcc;background:#fff8f8">
-        <h2>Zurücksetzen</h2>
-        <p style="font-size:.82rem;color:var(--muted);margin-bottom:12px">Lade die Konfiguration von der Config-URL neu, oder setze alles auf die Standardwerte zurück.</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <button class="btn btn-ghost btn-sm" onclick="resetToConfigUrl()">↺ Auf Config-URL zurücksetzen</button>
-          <button class="btn btn-danger btn-sm" onclick="resetToDefault()">⚠ Alles zurücksetzen</button>
-        </div>
-        <div id="reset-msg" style="font-size:.79rem;margin-top:8px;color:var(--muted)"></div>
-      </div>
-    </div>
-  </main>
-</div>
-
-<!-- KURS MODAL -->
-<div class="modal-bg" id="modal-bg">
-  <div class="modal">
-    <h2 id="modal-title">Neuer Kurs</h2>
-    <div class="fgrid">
-      <div class="fg ffull"><label>Kursname *</label><input type="text" id="f-name"></div>
-      <div class="fg"><label>Kategorie *</label><select id="f-kat"></select></div>
-      <div class="fg"><label>Lektionen/Woche</label><input type="number" id="f-lekt" value="2" min="1" max="10"></div>
-      <div class="fg ffull"><label>Voraussetzung</label><input type="text" id="f-voraus"></div>
-      <div class="fg ffull"><label>Kurzbeschreibung (Liste)</label><textarea id="f-desc"></textarea></div>
-      <div class="fg ffull"><label>Vollständige Beschreibung (Popup)</label><textarea id="f-desc-lang" style="min-height:100px"></textarea></div>
-      <div class="fg ffull">
-        <label>Sichtbar für Klassen</label>
-        <div id="f-klassen" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:4px"></div>
-        <div style="font-size:.74rem;color:var(--muted);margin-top:6px">Klassen können unter Allgemein → Klassenauswahl aktiviert werden.</div>
-      </div>
-      <div class="mdims ffull">
-        <h3>Passung-Profil (0 = linker Pol, 5 = rechter Pol)</h3>
-        <div id="modal-dim-rows"></div>
-      </div>
-    </div>
-    <div class="modal-footer"><button class="btn btn-ghost" onclick="closeModal()">Abbrechen</button><button class="btn btn-primary" onclick="saveKurs()">Speichern</button></div>
-  </div>
-</div>
-
 <!-- KURS INFO POPUP -->
 <div class="modal-bg" id="info-bg">
   <div class="modal" style="max-width:500px">
@@ -532,19 +213,6 @@ table.atable td{padding:9px 11px;font-size:.83rem;vertical-align:middle;}
     <div class="modal-footer"><button class="btn btn-primary" onclick="closeInfo()">Schliessen</button></div>
   </div>
 </div>
-
-<!-- CONFIRM -->
-<div class="confirm-bg" id="confirm-bg">
-  <div class="confirm-box">
-    <h3 id="confirm-title">Löschen</h3>
-    <p id="confirm-msg"></p>
-    <div class="confirm-btns">
-      <button class="btn btn-ghost btn-sm" onclick="closeConfirm()">Abbrechen</button>
-      <button class="btn btn-danger btn-sm" id="confirm-ok">Löschen</button>
-    </div>
-  </div>
-</div>
-<div class="toast" id="toast"></div>
 
 <script>
 // ═══════════════════════════════════
@@ -561,7 +229,7 @@ const DEFAULT_KATEGORIEN = [
 ];
 
 const DEFAULT_CFG = {
-  titel:"Kursprogramm 2026/27", schuljahr:"2026/27", schulname:"Sekundarschulzentrum Ägelsee", password:"BVZZhhJWJ*iq7iRMv_m4", baseUrl:"https://raphaelfisch.github.io/tools/kurswahl.html", configUrl:"https://raphaelfisch.github.io/tools/kurswahl-config.json",
+  titel:"Kursprogramm 2026/27", schuljahr:"2026/27", schulname:"Sekundarschulzentrum Ägelsee", baseUrl:"https://raphaelfisch.github.io/tools/kurswahl.html", configUrl:"https://raphaelfisch.github.io/tools/kurswahl-config.json",
   abgabeText:"Speichere dieses PDF auf deiner OneDrive ab und besprich es mit deiner Klassenlehrperson.",
   hinweisText:"Die Kurswahl ist verbindlich. Abwahlen oder Umteilungen während des Schuljahres werden grundsätzlich nicht bewilligt.",
   welcomeText:"Hier findest du heraus, welche Kurse zu dir passen könnten. Die Prozent-Anzeige zeigt dir, wie gut ein Kurs zu deinen Antworten passt – aber verlasse dich nicht nur darauf!\n\nLies die Kursbeschreibungen genau durch, sprich mit deinen Eltern darüber und frag deine Lehrperson wenn du unsicher bist.\n\nViel Spass beim Entdecken!",
@@ -628,7 +296,6 @@ let DIMS=JSON.parse(JSON.stringify(DEFAULT_DIMS));
 let kurse=[], cfg={}, kategorien=[];
 const STANDARD_FRAGEN=Object.fromEntries(DIMS.map(d=>[d.key,[d.lt,d.rt]]));
 let ss={klasse:null,ok:{},sliders:{},haupt:{},ersatz:{}};
-let editIdx=null, aFilter='alle', aSort={col:null,dir:'asc'};
 
 // ═══════════════════════════════════
 // PERSISTENCE
@@ -650,6 +317,7 @@ function loadData(){
   try{cfg=JSON.parse(localStorage.getItem('kw_c'))||JSON.parse(JSON.stringify(DEFAULT_CFG));}catch(e){cfg=JSON.parse(JSON.stringify(DEFAULT_CFG));}
   try{kategorien=JSON.parse(localStorage.getItem('kw_kat'))||JSON.parse(JSON.stringify(DEFAULT_KATEGORIEN));}catch(e){kategorien=JSON.parse(JSON.stringify(DEFAULT_KATEGORIEN));}
   try{const d=localStorage.getItem('kw_dims');if(d)DIMS=JSON.parse(d);}catch(e){}
+  delete cfg.password;
   // Migrate old default values to new ones
   if(cfg.titel==='Kurswahl 2026/27') cfg.titel='Kursprogramm 2026/27';
   if(!cfg.baseUrl) cfg.baseUrl='https://raphaelfisch.github.io/tools/kurswahl.html';
@@ -669,7 +337,6 @@ function saveData(){
   localStorage.setItem('kw_kat',JSON.stringify(kategorien));
   localStorage.setItem('kw_dims',JSON.stringify(DIMS));
 }
-function saveSetting(k,v){cfg[k]=v;saveData();applyConfig();}
 
 // ═══════════════════════════════════
 // HELPERS
@@ -702,43 +369,15 @@ function applyConfig(){
   const t=cfg.titel||('Kurswahl '+(cfg.schuljahr||'2026/27'));
   document.getElementById('s-title').textContent=t;
   document.getElementById('print-hl').textContent=t;
-  document.getElementById('a-sj-label').textContent=cfg.schuljahr||'';
   renderClassButtons();
 }
 
 // ═══════════════════════════════════
 // VIEW
 // ═══════════════════════════════════
-function showView(v){
-  ['student','admin','login'].forEach(x=>document.getElementById('view-'+x).classList.toggle('active',x===v));
-  sessionStorage.setItem('kw_view',v);
-  if(v==='student'){
-    maxStep=1;sGoTo(1);
-  }
-  if(v==='admin'){
-    // reset to settings tab
-    ['kurse','kategorien','settings'].forEach(t=>document.getElementById('atab-'+t).style.display=t==='settings'?'':'none');
-    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-    document.querySelector('.tab-btn').classList.add('active');
-    document.getElementById('btn-new-kurs').style.display='none';
-    document.getElementById('btn-word').style.display='none';
-    renderAAll();
-    renderSettings();
-  }
-}
-function tryLogin(){
-  const pw=document.getElementById('pw-inp').value;
-  if(pw===cfg.password){document.getElementById('pw-inp').value='';showView('admin');}
-  else{const i=document.getElementById('pw-inp');i.classList.add('error');document.getElementById('login-err').textContent='Falsches Passwort.';setTimeout(()=>{i.classList.remove('error');document.getElementById('login-err').textContent='';},600);}
-}
-function logout(){showView('student');}
-function changePw(){
-  const n=document.getElementById('set-pw1').value,c=document.getElementById('set-pw2').value,m=document.getElementById('pw-msg');
-  if(!n){m.style.color='red';m.textContent='Darf nicht leer sein.';return;}
-  if(n!==c){m.style.color='red';m.textContent='Stimmen nicht überein.';return;}
-  cfg.password=n;saveData();m.style.color='green';m.textContent='Gespeichert.';
-  document.getElementById('set-pw1').value='';document.getElementById('set-pw2').value='';
-  setTimeout(()=>m.textContent='',3000);
+function starteAnsicht(){
+  document.getElementById('view-student').classList.add('active');
+  maxStep=1;sGoTo(1);
 }
 
 // ═══════════════════════════════════
@@ -809,7 +448,7 @@ function selectClass(k,btn){
 // Symbole: Tabler Icons (MIT)
 const FRAGEN={"aktiv": ["<path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" /><path d=\"M5 11a2 2 0 0 1 2 2v2h10v-2a2 2 0 1 1 4 0v4a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-4a2 2 0 0 1 2 -2\" /><path d=\"M5 11v-5a3 3 0 0 1 3 -3h8a3 3 0 0 1 3 3v5\" /><path d=\"M6 19v2\" /><path d=\"M18 19v2\" />", "Ruhig", "Sitzen und konzentriert arbeiten", "<path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" /><path d=\"M11.007 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /><path d=\"M4 17l5 1l.75 -1.5\" /><path d=\"M15 21v-4l-4 -3l1 -6\" /><path d=\"M7 12v-3l5 -1l3 3l3 1\" />", "Aktiv", "Bewegung, bloss nicht stillsitzen"], "team": ["<path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" /><path d=\"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0\" /><path d=\"M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\" />", "Alleine", "Mein Ding, mein Tempo", "<path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" /><path d=\"M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\" /><path d=\"M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\" /><path d=\"M16 3.13a4 4 0 0 1 0 7.75\" /><path d=\"M21 21v-2a4 4 0 0 0 -3 -3.85\" />", "Im Team", "Zusammen macht es mehr Spass"], "draussen": ["<path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" /><path d=\"M5 12l-2 0l9 -9l9 9l-2 0\" /><path d=\"M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7\" /><path d=\"M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6\" />", "Drinnen", "Warm, trocken, gemütlich", "<path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" /><path d=\"M16 5l3 3l-2 1l4 4l-3 1l4 4h-9\" /><path d=\"M15 21l0 -3\" /><path d=\"M8 13l-2 -2\" /><path d=\"M8 12l2 -2\" /><path d=\"M8 21v-13\" /><path d=\"M5.824 16a3 3 0 0 1 -2.743 -3.69a3 3 0 0 1 .304 -4.833a3 3 0 0 1 4.615 -3.707a3 3 0 0 1 4.614 3.707a3 3 0 0 1 .305 4.833a3 3 0 0 1 -2.919 3.695h-4l-.176 -.005\" />", "Draussen", "An der frischen Luft, auch bei Regen"], "digital": ["<path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" /><path d=\"M11.414 10l-7.383 7.418a2.091 2.091 0 0 0 0 2.967a2.11 2.11 0 0 0 2.976 0l7.407 -7.385\" /><path d=\"M18.121 15.293l2.586 -2.586a1 1 0 0 0 0 -1.414l-7.586 -7.586a1 1 0 0 0 -1.414 0l-2.586 2.586a1 1 0 0 0 0 1.414l7.586 7.586a1 1 0 0 0 1.414 0\" />", "Von Hand", "Material anfassen, etwas bauen", "<path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" /><path d=\"M3 19l18 0\" /><path d=\"M5 7a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -8\" />", "Digital", "Computer und Technik"], "logisch": ["<path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" /><path d=\"M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25\" /><path d=\"M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /><path d=\"M11.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /><path d=\"M15.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />", "Kreativ", "Einfach mal drauflos", "<path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" /><path d=\"M3.5 5.5l1.5 1.5l2.5 -2.5\" /><path d=\"M3.5 11.5l1.5 1.5l2.5 -2.5\" /><path d=\"M3.5 17.5l1.5 1.5l2.5 -2.5\" /><path d=\"M11 6l9 0\" /><path d=\"M11 12l9 0\" /><path d=\"M11 18l9 0\" />", "Mit Plan", "Schritt für Schritt"], "auftreten": ["<path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" /><path d=\"M10.585 10.587a2 2 0 0 0 2.829 2.828\" /><path d=\"M16.681 16.673a8.717 8.717 0 0 1 -4.681 1.327c-3.6 0 -6.6 -2 -9 -6c1.272 -2.12 2.712 -3.678 4.32 -4.674m2.86 -1.146a9.055 9.055 0 0 1 1.82 -.18c3.6 0 6.6 2 9 6c-.666 1.11 -1.379 2.067 -2.138 2.87\" /><path d=\"M3 3l18 18\" />", "Im Hintergrund", "Kein Auftritt vor Leuten", "<path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" /><path d=\"M9 5a3 3 0 0 1 3 -3a3 3 0 0 1 3 3v5a3 3 0 0 1 -3 3a3 3 0 0 1 -3 -3l0 -5\" /><path d=\"M5 10a7 7 0 0 0 14 0\" /><path d=\"M8 21l8 0\" /><path d=\"M12 17l0 4\" />", "Auf der Bühne", "Zeigen, was ich kann"], "ausfuehren": ["<path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" /><path d=\"M19 4v16h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12\" /><path d=\"M19 16h-12a2 2 0 0 0 -2 2\" /><path d=\"M9 8h6\" />", "Mit Anleitung", "Ich will wissen, wie es geht", "<path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" /><path d=\"M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7\" /><path d=\"M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3\" /><path d=\"M9.7 17l4.6 0\" />", "Eigene Ideen", "Ich denke mir selbst etwas aus"], "tempo": ["<path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" /><path d=\"M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /><path d=\"M21 21l-6 -6\" /><path d=\"M7 10l2 2l4 -4\" />", "Gründlich", "In Ruhe, dafür genau", "<path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" /><path d=\"M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11\" />", "Schnell", "Zügig vorwärtskommen"]};
 const ohneEmoji=t=>(t||'').replace(/^[^\p{L}\p{N}]+/u,'');
-// Selbst angepasste Fragen aus dem Admin-Bereich haben Vorrang vor den Standardtexten
+// Fragen, die in der Excel angepasst wurden, haben Vorrang vor den Standardtexten
 const frage=d=>{const f=FRAGEN[d.key],o=STANDARD_FRAGEN[d.key];return f&&o&&o[0]===d.lt&&o[1]===d.rt?f:['',ohneEmoji(d.dl)||'Links',d.lt,'',ohneEmoji(d.dr)||'Rechts',d.rt];};
 const svgIcon=p=>p?`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`:'';
 const STUFEN=['total','eher','beides','eher','total'];
@@ -883,14 +522,6 @@ function vergleicheBereich(liste){
   const best=e[0].sum-e[1].sum>=.06&&e[0].g.length?e[0].n:null;
   return {best,gleich:!e.some(x=>x.g.length),e};
 }
-function matchScore(k){
-  const ad=DIMS.filter(d=>d.aktiv);
-  if(!ad.length)return 0.5;
-  let t=0;
-  ad.forEach(d=>{const p=(ss.sliders[d.key]??50)/100,s=(k.s[d.key]||0)/5,diff=Math.abs(p-s);t+=1-(diff*diff*1.8+diff*.2);});
-  return Math.max(0,t/ad.length);
-}
-
 // ═══════════════════════════════════
 // STUDENT – COURSE RENDER
 // ═══════════════════════════════════
@@ -910,15 +541,14 @@ function tippHtml(k,isPflicht){
   return e.g.length&&!v.gleich?`<div class="tipp leise">${v.best?'Passt auch':'Passt'}: ${t(e.g)}</div>`:'';
 }
 function setStern(name,an){ss.stern=an?name:null;renderCourses();}
-function renderKatSection(kat,withScores,freiTopNames,freiMidNames,isPflicht,fr){
-  const katKurse=withScores.filter(k=>k.katId===kat.id);
+function renderKatSection(kat,liste,isPflicht,fr){
+  const katKurse=liste.filter(k=>k.katId===kat.id);
   if(!katKurse.length)return'';
   const labelColor=getContrastColor(kat.color)==='#ffffff'?kat.color:darkenColor(kat.color);
   let html=`<div class="section-label" style="color:${labelColor}">${kat.label}</div>`;
   if(isPflicht&&bereich[kat.id]&&bereich[kat.id].gleich)html+=`<div class="gleich">Deine Antworten machen hier keinen Unterschied. Lies die Beschreibungen.</div>`;
   html+=`<div class="courses-grid" style="margin-bottom:14px">`;
-  const sorted=[...katKurse];
-  sorted.forEach((k,idx)=>{
+  katKurse.forEach(k=>{
     const isPri=isPflicht?(ss.haupt[kat.id]===k.name):(ss.haupt[kat.id]||[]).includes(k.name);
     const isErs=isPflicht?(ss.ersatz[kat.id]===k.name):(ss.ersatz[kat.id]||[]).includes(k.name);
     let cls=`course-card`;
@@ -927,7 +557,6 @@ function renderKatSection(kat,withScores,freiTopNames,freiMidNames,isPflicht,fr)
     if(!isPri&&!isErs) style+=`background:${bg};`;
     if(isPri)cls+=' primary-sel';
     if(isErs)cls+=' ersatz-sel';
-    const mc=isPflicht?(idx===0?'match-high':idx===1?'match-mid':'match-low'):(freiTopNames.has(k.name)?'match-high':freiMidNames.has(k.name)?'match-mid':'match-low');
     const esc=k.name.replace(/'/g,"\\'");
     html+=`<div class="${cls}" onclick="openInfo('${esc}')" style="${style}">
       <div class="course-info">
@@ -947,10 +576,7 @@ function renderCourses(){
   const ak=kurse.filter(k=>k.aktiv&&(!k.klassen||k.klassen.length===0||k.klassen.includes(ss.klasse)));
   const kats=getSortedKats().filter(k=>k.aktiv!==false);
   const freiRules=(cfg.freiRules||DEFAULT_CFG.freiRules)[ss.klasse]||{haupt:3,ersatz:3};
-  const withScores=ak.map(k=>({...k,match:Math.round(matchScore(k)*100)}));
-  const freiKurse=withScores.filter(k=>{const kat=getKat(k.katId);return kat.aktiv!==false&&!isPflichtForKlasse(k.katId,ss.klasse);}).sort((a,b)=>b.match-a.match);
-  const freiTopNames=new Set(freiKurse.slice(0,freiRules.haupt).map(k=>k.name));
-  const freiMidNames=new Set(freiKurse.slice(freiRules.haupt,freiRules.haupt*2).map(k=>k.name));
+  const freiKurse=ak.filter(k=>{const kat=getKat(k.katId);return kat.aktiv!==false&&!isPflichtForKlasse(k.katId,ss.klasse);});
   const pflichtKats=kats.filter(k=>isPflichtForKlasse(k.id,ss.klasse));
   const bewegt=DIMS.some(d=>d.aktiv&&reglerBewegt(d));
   tipps=bewegt&&freiKurse.length?berechneTipps(freiKurse):new Map();
@@ -964,23 +590,21 @@ function renderCourses(){
     html+=`<div style="background:#f8f7f4;border-radius:12px;padding:16px 18px;margin-bottom:16px;border:1px solid var(--border);border-left:4px solid var(--accent)">
       <div style="font-size:.68rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:4px">Pflichtkategorien – je 1 Kurs wählen</div>
       <div style="font-size:.78rem;color:var(--muted);margin-bottom:14px">Wähle pro Bereich einen Kurs bei «Möchte ich» und einen bei «Wäre auch gut».</div>`;
-    pflichtKats.forEach(kat=>{html+=renderKatSection(kat,withScores,freiTopNames,freiMidNames,true,freiRules);});
+    pflichtKats.forEach(kat=>{html+=renderKatSection(kat,ak,true,freiRules);});
     html+=`</div>`;
   }
   if(freiKats.length){
     const h=freiRules.haupt, e=freiRules.ersatz;
     const isFreiwillig=h===0&&e===0;
     const freiBlockTitle=isFreiwillig?'Zusätzliche Kurse – freiwillig':`Freie Wahl – mind. ${h}× «Möchte ich» und ${e}× «Wäre auch gut»`;
-    const freiBlockSub=isFreiwillig?'Du kannst Kurse wählen, musst aber nicht.':`Mindestens ${h} Hauptwahl und mindestens ${e} Ersatzwahl – aus beliebigen Kategorien.`;
     const freiStyle=isFreiwillig
       ?'background:#f5f5f5;border-radius:12px;padding:16px 18px;border:1px dashed #ccc;opacity:0.85'
       :'background:#fff;border-radius:12px;padding:16px 18px;border:1px solid var(--border);border-left:4px solid #7aab7a';
     const titleColor=isFreiwillig?'var(--muted)':'#4a7a4a';
-    const titleIcon=isFreiwillig?'🎯':'🎯';
     html+=`<div style="${freiStyle}">
       <div style="font-size:.68rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:${titleColor};margin-bottom:4px">${freiBlockTitle}</div>
       <div style="font-size:.78rem;color:var(--muted);margin-bottom:14px">Die Kurse können aus beliebigen Kategorien gewählt werden.</div>`;
-    freiKats.forEach(kat=>{html+=renderKatSection(kat,withScores,freiTopNames,freiMidNames,false,freiRules);});
+    freiKats.forEach(kat=>{html+=renderKatSection(kat,ak,false,freiRules);});
     html+=`</div>`;
   }
   document.getElementById('course-sections').innerHTML=html;
@@ -1307,7 +931,6 @@ async function generatePDF(){
   }
 
   y+=16;
-  const sigY=y;
   // Signature lines
   doc.setDrawColor(26,24,20);
   doc.setLineWidth(0.3);
@@ -1391,250 +1014,8 @@ function updateMeta(){
 }
 
 // ═══════════════════════════════════
-// ADMIN – KURSE
+// KURS-INFO
 // ═══════════════════════════════════
-function renderAAll(){renderFilterBar();renderTable();}
-function renderFilterBar(){
-  const kats=getSortedKats();
-  document.getElementById('filter-bar').innerHTML=
-    `<span style="font-size:.75rem;font-weight:600;color:var(--muted)">Filter:</span>`+
-    `<button class="filter-btn ${aFilter==='alle'?'active':''}" onclick="setFilter('alle',this)">Alle</button>`+
-    kats.map(k=>{
-      const isActive=aFilter===k.id;
-      const txtColor=isActive?getContrastColor(k.color):'';
-      return `<button class="filter-btn ${isActive?'active':''}" style="${isActive?`background:${k.color};border-color:${k.color};color:${txtColor}`:''}" onclick="setFilter('${k.id}',this)">${k.label}</button>`;
-    }).join('');
-}
-function setFilter(f,btn){
-  aFilter=f;
-  sessionStorage.setItem('kw_filter',f);
-  document.querySelectorAll('.filter-btn').forEach(b=>{
-    b.classList.remove('active');
-    b.style.background='';b.style.borderColor='';b.style.color='';
-  });
-  btn.classList.add('active');
-  if(f!=='alle'){
-    const kat=getKat(f);
-    btn.style.background=kat.color;
-    btn.style.borderColor=kat.color;
-    btn.style.color=getContrastColor(kat.color);
-  }
-  renderTable();
-}
-function getContrastColor(hex){
-  const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
-  // luminance formula
-  const lum=(0.299*r+0.587*g+0.114*b)/255;
-  return lum>0.55?'#1a1814':'#ffffff';
-}
-function sortTable(col,th){
-  if(aSort.col===col)aSort.dir=aSort.dir==='asc'?'desc':'asc';else{aSort.col=col;aSort.dir='asc';}
-  document.querySelectorAll('table.atable thead th').forEach(t=>t.classList.remove('sort-asc','sort-desc'));
-  th.classList.add(aSort.dir==='asc'?'sort-asc':'sort-desc');
-  renderTable();
-}
-function renderTable(){
-  let rows=[...kurse.entries()].map(([i,k])=>({...k,_i:i}));
-  if(aFilter!=='alle')rows=rows.filter(k=>k.katId===aFilter);
-  if(aSort.col){rows.sort((a,b)=>{let av=a[aSort.col],bv=b[aSort.col];if(typeof av==='string'){av=av.toLowerCase();bv=bv.toLowerCase();}return aSort.dir==='asc'?(av>bv?1:av<bv?-1:0):(av<bv?1:av>bv?-1:0);});}
-  // Desktop table
-  document.getElementById('kurs-tbody').innerHTML=rows.map(k=>{
-    const kat=getKat(k.katId);
-    return `<tr class="${k.aktiv?'':'inactive'}">
-      <td><label class="tog" style="width:34px"><input type="checkbox" ${k.aktiv?'checked':''} onchange="toggleA(${k._i},this.checked)"><div class="tog-sl"></div></label></td>
-      <td style="font-weight:600">${k.name}</td>
-      <td><span class="cat-badge" style="background:${kat.color};color:${getContrastColor(kat.color)}">${kat.label}</span></td>
-      <td style="font-size:.74rem;color:var(--muted);white-space:nowrap">${(()=>{const allNr=(cfg.klassen||DEFAULT_CFG.klassen).filter(kl=>kl.aktiv!==false).map(kl=>kl.nr);const kl=k.klassen&&k.klassen.length>0?k.klassen.filter(nr=>allNr.includes(nr)):allNr;return kl.join(', ');})()}</td>
-      <td><input class="lekt-inp" type="number" min="1" max="10" value="${k.lekt||1}" onchange="updF(${k._i},'lekt',+this.value)"></td>
-      <td style="font-size:.74rem;color:var(--muted);max-width:140px">${k.voraus||'–'}</td>
-      <td style="font-size:.74rem;color:var(--muted);max-width:160px">${k.desc||'–'}</td>
-      <td style="font-size:.74rem;color:var(--muted);max-width:200px">${k.descLang||'–'}</td>
-      <td><div class="dim-cell">${DIMS.map(d=>`<div class="dim-row"><span class="dkey-l">${d.dl.split(' ').slice(1).join(' ')}</span><input type="range" min="0" max="5" step="1" value="${k.s[d.key]}" onchange="updDim(${k._i},'${d.key}',+this.value)" style="background:linear-gradient(to right,var(--accent) ${k.s[d.key]*20}%,var(--border) ${k.s[d.key]*20}%)"><span class="dkey-r">${d.dr.split(' ').slice(1).join(' ')}</span><span class="dim-val">${k.s[d.key]}</span></div>`).join('')}</div></td>
-      <td style="white-space:nowrap"><button class="act-btn" onclick="openModal(${k._i})">✏️</button><button class="act-btn" onclick="confirmDelete(${k._i},'kurs')">🗑</button></td>
-    </tr>`;
-  }).join('');
-  // Mobile cards
-  document.getElementById('kurs-cards').innerHTML=rows.map(k=>{
-    const kat=getKat(k.katId);
-    return `<div class="kurs-card-item ${k.aktiv?'':'inactive'}">
-      <div class="kurs-card-top">
-        <label class="tog" style="width:34px;flex-shrink:0"><input type="checkbox" ${k.aktiv?'checked':''} onchange="toggleA(${k._i},this.checked)"><div class="tog-sl"></div></label>
-        <span class="kurs-card-name">${k.name}</span>
-        <div class="kurs-card-actions">
-          <button class="act-btn" onclick="openModal(${k._i})">✏️</button>
-          <button class="act-btn" onclick="confirmDelete(${k._i},'kurs')">🗑</button>
-        </div>
-      </div>
-      <div class="kurs-card-meta">
-        <span class="cat-badge" style="background:${kat.color};color:${getContrastColor(kat.color)}">${kat.label}</span>
-        <span>${k.lekt||1} Lekt.</span>
-        <span style="color:var(--muted)">${(()=>{const allNr=(cfg.klassen||DEFAULT_CFG.klassen).map(kl=>kl.nr);const kl=k.klassen||[];return kl.length===0||kl.length===allNr.length?'Alle Klassen':'Kl. '+kl.join(', ');})()}</span>
-      </div>
-      ${k.desc?`<div style="font-size:.78rem;color:var(--muted)">${k.desc}</div>`:''}
-    </div>`;
-  }).join('');
-}
-function toggleA(i,v){kurse[i].aktiv=v;saveData();renderTable();}
-function updF(i,key,v){kurse[i][key]=v;saveData();toast('Gespeichert.');}
-function updDim(i,key,v){
-  kurse[i].s[key]=v;saveData();
-  const rows=document.querySelectorAll(`#kurs-tbody tr .dim-row`);
-  // just re-render table for simplicity
-  renderTable();
-}
-
-// ═══════════════════════════════════
-// ADMIN – KATEGORIEN
-// ═══════════════════════════════════
-function renderDimsTable(){
-  const tbody=document.getElementById('dims-tbody');
-  if(!tbody)return;
-  tbody.innerHTML=DIMS.map((d,i)=>`<tr class="${d.aktiv?'':'inactive'}">
-    <td><label class="tog" style="width:34px;flex-shrink:0"><input type="checkbox" ${d.aktiv?'checked':''} onchange="updDimCfg(${i},'aktiv',this.checked)"><div class="tog-sl"></div></label></td>
-    <td><input class="kat-inp" style="width:100%" type="text" value="${d.dl}" oninput="updDimCfg(${i},'dl',this.value)" placeholder="🧘 Ruhig"></td>
-    <td class="dim-txt-col"><input class="kat-inp" style="width:100%" type="text" value="${d.lt}" oninput="updDimCfg(${i},'lt',this.value)" placeholder="Ich sitze lieber..."></td>
-    <td><input class="kat-inp" style="width:100%" type="text" value="${d.dr}" oninput="updDimCfg(${i},'dr',this.value)" placeholder="🏃 Aktiv"></td>
-    <td class="dim-txt-col"><input class="kat-inp" style="width:100%" type="text" value="${d.rt}" oninput="updDimCfg(${i},'rt',this.value)" placeholder="Ich will mich bewegen..."></td>
-    <td><button class="act-btn" onclick="confirmDelete(${i},'dim')">🗑</button></td>
-  </tr>`).join('');
-}
-function updDimCfg(i,key,val){
-  DIMS[i][key]=val;
-  // sync le/re from dl/dr
-  if(key==='dl') DIMS[i].le=val.split(' ')[0]||DIMS[i].le;
-  if(key==='dr') DIMS[i].re=val.split(' ')[0]||DIMS[i].re;
-  saveData();
-}
-function addDim(){
-  const key='dim_'+Date.now();
-  DIMS.push({key,aktiv:true,le:'',lt:'',re:'',rt:'',dl:'Linker Pol',dr:'Rechter Pol'});
-  saveData();renderDimsTable();toast('Schieberegler hinzugefügt.');
-}
-function renderKatTable(){  const kats=getSortedKats();
-  document.getElementById('kat-list').innerHTML=kats.map((k,si)=>{
-    const i=kategorien.indexOf(k);
-    return `<tr>
-      <td><label class="tog" style="width:34px;flex-shrink:0"><input type="checkbox" ${k.aktiv!==false?'checked':''} onchange="updKat(${i},'aktiv',this.checked)"><div class="tog-sl"></div></label></td>
-      <td><input class="kat-inp kat-inp-sm" type="number" value="${k.order}" title="Reihenfolge" onchange="updKat(${i},'order',+this.value)"></td>
-      <td><input class="kat-inp" style="width:100%" type="text" value="${k.label}" oninput="updKat(${i},'label',this.value)"></td>
-      <td><input class="kat-color-inp" type="color" value="${k.color}" title="Farbe" oninput="updKat(${i},'color',this.value)"></td>
-      <td><button class="act-btn" onclick="confirmDelete(${i},'kat')">🗑</button></td>
-    </tr>`;
-  }).join('');
-  renderClassRulesGrid();
-}
-function updKat(i,key,val){
-  kategorien[i][key]=val;
-  saveData();
-  renderKatTable();
-  renderFilterBar();
-}
-function addKat(){
-  const maxOrder=kategorien.reduce((m,k)=>Math.max(m,k.order),0);
-  kategorien.push({id:'kat_'+Date.now(),label:'Neue Kategorie',color:'#888888',pflicht:false,order:maxOrder+1,aktiv:true});
-  saveData();renderKatTable();renderFilterBar();toast('Kategorie hinzugefügt.');
-}
-function renderClassRulesGrid(){
-  const klassen=(cfg.klassen||DEFAULT_CFG.klassen);
-  const kats=getSortedKats().filter(k=>k.aktiv!==false);
-  document.getElementById('class-rules-grid').innerHTML=klassen.map(kl=>`
-    <div class="class-rule-box">
-      <h3>${kl.label}</h3>
-      ${kats.map(k=>{
-        const isPflicht=isPflichtForKlasse(k.id,kl.nr);
-        return `<div class="rule-row">
-          <label>${k.label}</label>
-          <label class="tog" style="width:34px;flex-shrink:0"><input type="checkbox" ${isPflicht?'checked':''} onchange="saveKatRule(${kl.nr},'${k.id}',this.checked);this.closest('.rule-row').querySelector('.typ-label').textContent=this.checked?'Pflicht':'Frei'"><div class="tog-sl"></div></label>
-          <span class="typ-label" style="font-size:.75rem;color:var(--muted);min-width:40px;flex-shrink:0">${isPflicht?'Pflicht':'Frei'}</span>
-        </div>`;
-      }).join('')}
-    </div>`).join('');
-}
-function saveKatRule(klNr,katId,val){
-  if(!cfg.katRules)cfg.katRules={};
-  if(!cfg.katRules[klNr])cfg.katRules[klNr]={};
-  cfg.katRules[klNr][katId]=val;
-  saveData();
-}
-
-// ═══════════════════════════════════
-// ADMIN – SETTINGS
-// ═══════════════════════════════════
-function renderSettings(){
-  document.getElementById('set-titel').value=cfg.titel||'';
-  document.getElementById('set-sj').value=cfg.schuljahr||'';
-  document.getElementById('set-sn').value=cfg.schulname||'';
-  if(document.getElementById('set-url')) document.getElementById('set-url').value=cfg.baseUrl||'';
-  if(document.getElementById('set-config-url')) document.getElementById('set-config-url').value=cfg.configUrl||'';
-  if(document.getElementById('set-abgabe-text')) document.getElementById('set-abgabe-text').value=cfg.abgabeText||'';
-  if(document.getElementById('set-hinweis-text')) document.getElementById('set-hinweis-text').value=cfg.hinweisText||'';
-  if(document.getElementById('set-welcome-text')) document.getElementById('set-welcome-text').value=cfg.welcomeText||'';
-  // Frei rules
-  const klassen=cfg.klassen||DEFAULT_CFG.klassen;
-  const fr=cfg.freiRules||DEFAULT_CFG.freiRules;
-  document.getElementById('frei-rules-grid').innerHTML=klassen.map(kl=>`
-    <div class="class-rule-box">
-      <h3>${kl.label}</h3>
-      <div class="rule-row"><label>Min. Hauptwahl</label><input type="number" min="0" max="20" value="${(fr[kl.nr]||{}).haupt??3}" onchange="saveFreiRule(${kl.nr},'haupt',+this.value)"></div>
-      <div class="rule-row"><label>Min. Ersatzwahl</label><input type="number" min="0" max="20" value="${(fr[kl.nr]||{}).ersatz??3}" onchange="saveFreiRule(${kl.nr},'ersatz',+this.value)"></div>
-    </div>`).join('');
-  // Klassen config
-  document.getElementById('klassen-config').innerHTML=klassen.map((k,i)=>`
-    <div class="srow" style="align-items:center;gap:10px;margin-bottom:8px">
-      <label class="tog" style="flex-shrink:0;width:34px"><input type="checkbox" ${k.aktiv!==false?'checked':''} onchange="saveKlasseConfig(${i},'aktiv',this.checked)"><div class="tog-sl"></div></label>
-      <span style="font-size:.82rem;font-weight:600;width:60px;flex-shrink:0;color:var(--muted)">Klasse ${k.nr}</span>
-      <input type="text" style="max-width:220px;border:1.5px solid var(--border);border-radius:7px;padding:6px 9px;font-family:'DM Sans',sans-serif;font-size:.875rem;outline:none" value="${k.label}" oninput="saveKlasseConfig(${i},'label',this.value)">
-    </div>`).join('');
-}
-function saveFreiRule(klNr,key,val){
-  if(!cfg.freiRules)cfg.freiRules={};
-  if(!cfg.freiRules[klNr])cfg.freiRules[klNr]={haupt:3,ersatz:3};
-  cfg.freiRules[klNr][key]=val;
-  saveData();
-}
-function saveKlasseConfig(i,key,val){
-  if(!cfg.klassen)cfg.klassen=JSON.parse(JSON.stringify(DEFAULT_CFG.klassen));
-  cfg.klassen[i][key]=val;
-  saveData();applyConfig();
-}
-
-// ═══════════════════════════════════
-// ADMIN – MODAL
-// ═══════════════════════════════════
-function openModal(i){
-  editIdx=i;
-  const k=i!==null?kurse[i]:{name:'',katId:getSortedKats()[0]?.id||'frei',lekt:1,voraus:'',desc:'',aktiv:true,s:{aktiv:2,team:2,draussen:2,digital:2,logisch:2,auftreten:2}};
-  document.getElementById('modal-title').textContent=i!==null?'Kurs bearbeiten':'Neuer Kurs';
-  ['name','voraus','desc'].forEach(f=>document.getElementById('f-'+f).value=k[f]||'');
-  document.getElementById('f-desc-lang').value=k.descLang||'';
-  document.getElementById('f-lekt').value=k.lekt||1;
-  // klassen checkboxes
-  const alleKlassen=(cfg.klassen||DEFAULT_CFG.klassen);
-  const kKlassen=k.klassen&&k.klassen.length>0?k.klassen:alleKlassen.filter(kl=>kl.aktiv!==false).map(kl=>kl.nr);
-  document.getElementById('f-klassen').innerHTML=alleKlassen.map(kl=>{
-    const aktiv=kl.aktiv!==false;
-    const checked=aktiv&&kKlassen.includes(kl.nr);
-    return `<label style="display:flex;align-items:center;gap:6px;font-size:.84rem;cursor:${aktiv?'pointer':'default'};opacity:${aktiv?1:0.45}">
-      <input type="checkbox" style="width:15px;height:15px;accent-color:var(--accent);cursor:${aktiv?'pointer':'not-allowed'}" value="${kl.nr}" ${checked?'checked':''} ${aktiv?'':'disabled'}>
-      ${kl.label}
-    </label>`;
-  }).join('');
-  // populate category dropdown
-  const sel=document.getElementById('f-kat');
-  sel.innerHTML=getSortedKats().map(kat=>`<option value="${kat.id}" ${k.katId===kat.id?'selected':''}>${kat.label}</option>`).join('');
-  document.getElementById('modal-dim-rows').innerHTML=DIMS.map(d=>`
-    <div class="mdr" style="${!d.aktiv?'opacity:.4':''}">
-      <div class="mlabel">${d.dl.split(' ').slice(1).join(' ')}</div>
-      <div class="mpoles">
-        <input type="range" min="0" max="5" step="1" id="md-${d.key}" value="${k.s&&k.s[d.key]!==undefined?k.s[d.key]:2}" ${!d.aktiv?'disabled':''}
-          style="background:linear-gradient(to right,var(--accent) ${((k.s&&k.s[d.key]!==undefined?k.s[d.key]:2)/5*100)}%,var(--border) ${((k.s&&k.s[d.key]!==undefined?k.s[d.key]:2)/5*100)}%)"
-          oninput="this.style.background='linear-gradient(to right,var(--accent) '+(this.value/5*100)+'%,var(--border) '+(this.value/5*100)+'%)';document.getElementById('mdv-${d.key}').textContent=this.value">
-      </div>
-      <div class="mpr">${d.dr.split(' ').slice(1).join(' ')}</div>
-      <div class="mnum" id="mdv-${d.key}">${k.s&&k.s[d.key]!==undefined?k.s[d.key]:2}</div>
-    </div>`).join('');
-  document.getElementById('modal-bg').classList.add('open');
-}
 function openInfo(name){
   const k=kurse.find(c=>c.name===name);if(!k)return;
   document.getElementById('info-name').textContent=k.name;
@@ -1643,260 +1024,12 @@ function openInfo(name){
   document.getElementById('info-bg').classList.add('open');
 }
 function closeInfo(){document.getElementById('info-bg').classList.remove('open');}
-function closeModal(){document.getElementById('modal-bg').classList.remove('open');}
-function saveKurs(){
-  const name=document.getElementById('f-name').value.trim();
-  if(!name){alert('Kursname ist Pflicht.');return;}
-  const checkedKlassen=[...document.querySelectorAll('#f-klassen input:checked')].map(cb=>parseInt(cb.value));
-  const k={name,katId:document.getElementById('f-kat').value,lekt:parseInt(document.getElementById('f-lekt').value)||1,voraus:document.getElementById('f-voraus').value.trim(),desc:document.getElementById('f-desc').value.trim(),descLang:document.getElementById('f-desc-lang').value.trim(),klassen:checkedKlassen,aktiv:true,s:{}};
-  DIMS.forEach(d=>k.s[d.key]=parseInt(document.getElementById('md-'+d.key).value));
-  if(editIdx!==null)kurse[editIdx]=k;else kurse.push(k);
-  saveData();closeModal();renderAAll();toast(editIdx!==null?'Aktualisiert.':'Hinzugefügt.');
+function getContrastColor(hex){
+  const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+  // luminance formula
+  const lum=(0.299*r+0.587*g+0.114*b)/255;
+  return lum>0.55?'#1a1814':'#ffffff';
 }
-
-// ═══════════════════════════════════
-// ADMIN – TABS
-// ═══════════════════════════════════
-function showATab(tab,btn){
-  ['kurse','kategorien','settings'].forEach(t=>document.getElementById('atab-'+t).style.display=t===tab?'':'none');
-  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  const isKurse=tab==='kurse';
-  document.getElementById('btn-new-kurs').style.display=isKurse?'':'none';
-  document.getElementById('btn-word').style.display=isKurse?'':'none';
-  if(tab==='kategorien'){renderKatTable();renderDimsTable();}
-  sessionStorage.setItem('kw_tab',tab);
-}
-
-// ═══════════════════════════════════
-// CONFIRM / DELETE
-// ═══════════════════════════════════
-let _pendingDelete=null, _pendingDeleteType=null;
-function confirmDelete(i,type){
-  _pendingDelete=i; _pendingDeleteType=type;
-  const name=type==='kurs'?kurse[i].name:type==='kat'?kategorien[i].label:DIMS[i].dl;
-  document.getElementById('confirm-msg').textContent=`«${name}» wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.`;
-  document.getElementById('confirm-ok').onclick=()=>{doDelete();closeConfirm();};
-  document.getElementById('confirm-bg').classList.add('open');
-}
-function closeConfirm(){document.getElementById('confirm-bg').classList.remove('open');_pendingDelete=null;}
-function doDelete(){
-  if(_pendingDeleteType==='kurs'){kurse.splice(_pendingDelete,1);saveData();renderAAll();toast('Kurs gelöscht.');}
-  else if(_pendingDeleteType==='dim'){DIMS.splice(_pendingDelete,1);saveData();renderDimsTable();toast('Schieberegler gelöscht.');}
-}
-async function resetToConfigUrl(){
-  if(!cfg.configUrl){
-    document.getElementById('reset-msg').textContent='Keine Config-URL konfiguriert.';
-    return;
-  }
-  if(!confirm('Konfiguration von Config-URL neu laden? Lokale Änderungen gehen verloren.')) return;
-  try{
-    const res=await fetch(cfg.configUrl+'?v='+Date.now());
-    if(res.ok){
-      const d=await res.json();
-      const savedConfigUrl=cfg.configUrl;
-      const savedPassword=cfg.password;
-      if(d.kurse) kurse=d.kurse;
-      if(d.cfg){cfg=d.cfg;cfg.configUrl=savedConfigUrl;cfg.password=savedPassword;}
-      if(d.kategorien) kategorien=d.kategorien;
-      if(d.dims) DIMS=d.dims;
-        texteAnpassen();
-      saveData();renderAAll();renderKatTable();renderDimsTable();renderSettings();applyConfig();
-      toast('Konfiguration neu geladen.');
-    } else {
-      document.getElementById('reset-msg').textContent='Config-URL nicht erreichbar.';
-    }
-  }catch(e){
-    document.getElementById('reset-msg').textContent='Fehler beim Laden der Config-URL.';
-  }
-}
-function resetToDefault(){
-  if(!confirm('Wirklich zurücksetzen?'))return;
-  kurse=JSON.parse(JSON.stringify(DEFAULT_KURSE));
-  kategorien=JSON.parse(JSON.stringify(DEFAULT_KATEGORIEN));
-  DIMS=JSON.parse(JSON.stringify(DEFAULT_DIMS));
-  saveData();renderAAll();renderKatTable();renderDimsTable();toast('Zurückgesetzt.');
-}
-
-// ═══════════════════════════════════
-// EXPORT / IMPORT
-// ═══════════════════════════════════
-async function exportKursePDF(){
-  const {jsPDF}=window.jspdf;
-  const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
-  const ml=25,mr=25,pw=210-ml-mr; // Word-standard margins ~25mm
-
-  const sortedKurse=[...kurse].filter(k=>k.aktiv).sort((a,b)=>{
-    const ai=getSortedKats().findIndex(k=>k.id===a.katId);
-    const bi=getSortedKats().findIndex(k=>k.id===b.katId);
-    return ai-bi||a.name.localeCompare(b.name);
-  });
-
-  sortedKurse.forEach((kurs,idx)=>{
-    if(idx>0) doc.addPage();
-    const kat=getKat(kurs.katId);
-    const hex=kat.color.replace('#','');
-    const cr=parseInt(hex.slice(0,2),16),cg=parseInt(hex.slice(2,4),16),cb=parseInt(hex.slice(4,6),16);
-    const lum=0.299*cr+0.587*cg+0.114*cb;
-    const tc=lum>160?[26,24,20]:[255,255,255];
-    let y=20;
-
-    // Title bar: Kategorie – Kursname, vertically centered
-    doc.setFont('helvetica','bold');
-    doc.setFontSize(13);
-    const titleText=`${kat.label} – ${kurs.name}`;
-    const titleLines=doc.splitTextToSize(titleText,pw-8);
-    const lineH=6.5;
-    const barH=titleLines.length*lineH+8;
-    doc.setFillColor(cr,cg,cb);
-    doc.rect(ml,y,pw,barH,'F');
-    doc.setTextColor(tc[0],tc[1],tc[2]);
-    // Vertically center: start at y + padding + lineH (baseline)
-    const textStartY=y+(barH-titleLines.length*lineH)/2+lineH-1.5;
-    doc.text(titleLines,ml+4,textStartY);
-    y+=barH+8;
-
-    // Meta
-    const allNr=(cfg.klassen||DEFAULT_CFG.klassen).filter(kl=>kl.aktiv!==false).map(kl=>kl.nr);
-    const klassen=kurs.klassen&&kurs.klassen.length>0?kurs.klassen.filter(n=>allNr.includes(n)):allNr;
-    const meta=[];
-    if(kurs.lekt) meta.push(`${kurs.lekt} Lekt./Woche`);
-    meta.push(`Klasse: ${klassen.join(', ')}`);
-    doc.setFont('helvetica','normal');
-    doc.setFontSize(9);
-    doc.setTextColor(122,115,105);
-    doc.text(meta.join(' · '),ml,y);
-    y+=6;
-    doc.setDrawColor(220,216,206);
-    doc.setLineWidth(0.3);
-    doc.line(ml,y,210-mr,y);
-    y+=7;
-
-    // Sections
-    const sections=[
-      {label:'Voraussetzung',text:kurs.voraus},
-      {label:'Kurzbeschreibung',text:kurs.desc},
-      {label:'Vollständige Beschreibung',text:kurs.descLang},
-    ];
-    sections.forEach(s=>{
-      if(!s.text) return;
-      doc.setFont('helvetica','bold');
-      doc.setFontSize(9);
-      doc.setTextColor(122,115,105);
-      doc.text(s.label.toUpperCase(),ml,y);
-      y+=5;
-      doc.setFont('helvetica','normal');
-      doc.setFontSize(10);
-      doc.setTextColor(26,24,20);
-      const lines=doc.splitTextToSize(s.text,pw);
-      doc.text(lines,ml,y);
-      y+=lines.length*5+7;
-    });
-
-    // Passung-Profil
-    const activeDims=DIMS.filter(d=>d.aktiv);
-    if(activeDims.length>0){
-      y+=2;
-      doc.setFont('helvetica','bold');
-      doc.setFontSize(9);
-      doc.setTextColor(122,115,105);
-      doc.text('PASSUNG-PROFIL',ml,y);
-      y+=6;
-
-      const labelW=24;
-      const barAreaW=pw-labelW*2-6;
-      const barH=4;
-      const stepW=barAreaW/5;
-
-      // Scale numbers top
-      doc.setFont('helvetica','normal');
-      doc.setFontSize(6.5);
-      doc.setTextColor(122,115,105);
-      for(let i=0;i<=5;i++){
-        const x=ml+labelW+1+i*stepW;
-        doc.text(String(i),x,y,{align:'center'});
-      }
-      y+=3.5;
-
-      activeDims.forEach((dim,dimIdx)=>{
-        const val=kurs.s[dim.key]??2;
-        const filledW=val/5*barAreaW;
-        const leftLabel=dim.dl.replace(/^\S+\s/,'');
-        const rightLabel=dim.dr.replace(/^\S+\s/,'');
-        doc.setFont('helvetica','normal');
-        doc.setFontSize(8);
-        doc.setTextColor(26,24,20);
-        doc.text(leftLabel,ml+labelW-1,y+barH/2+1,{align:'right'});
-        // Bar background
-        doc.setFillColor(220,216,206);
-        doc.roundedRect(ml+labelW+1,y,barAreaW,barH,1,1,'F');
-        // Bar fill
-        doc.setFillColor(cr,cg,cb);
-        if(filledW>0) doc.roundedRect(ml+labelW+1,y,filledW,barH,1,1,'F');
-        // Vertical step lines
-        doc.setDrawColor(255,255,255);
-        doc.setLineWidth(0.4);
-        for(let i=1;i<=4;i++){
-          const x=ml+labelW+1+i*stepW;
-          doc.line(x,y,x,y+barH);
-        }
-        doc.text(rightLabel,ml+labelW+barAreaW+3,y+barH/2+1);
-        y+=barH+4;
-      });
-
-      // Scale numbers bottom
-      doc.setFont('helvetica','normal');
-      doc.setFontSize(6.5);
-      doc.setTextColor(122,115,105);
-      for(let i=0;i<=5;i++){
-        const x=ml+labelW+1+i*stepW;
-        doc.text(String(i),x,y,{align:'center'});
-      }
-      y+=5;
-
-      // Legend - each dim on its own line, no emojis
-      y+=4;
-      doc.setDrawColor(220,216,206);
-      doc.line(ml,y,210-mr,y);
-      y+=5;
-      doc.setFont('helvetica','italic');
-      doc.setFontSize(7.5);
-      doc.setTextColor(122,115,105);
-      doc.text('Legende Passung-Profil:',ml,y);
-      y+=5;
-      activeDims.forEach(dim=>{
-        const leftLabel=dim.dl.replace(/^\S+\s/,'');
-        const rightLabel=dim.dr.replace(/^\S+\s/,'');
-        const leftText=`${leftLabel}: ${dim.lt}`;
-        const rightText=`${rightLabel}: ${dim.rt}`;
-        doc.setFont('helvetica','normal');
-        doc.setFontSize(7.5);
-        const lLines=doc.splitTextToSize(leftText,pw/2-4);
-        const rLines=doc.splitTextToSize(rightText,pw/2-4);
-        doc.text(lLines,ml,y);
-        doc.text(rLines,ml+pw/2,y);
-        y+=Math.max(lLines.length,rLines.length)*4+2;
-      });
-    }
-  });
-
-  doc.save(`Passung-Profile_${(cfg.schuljahr||'2026_27').replace('/','_')}.pdf`);
-  toast('PDF-Export erstellt.');
-}
-
-
-function exportJSON(){
-  const exportCfg={...cfg};
-  delete exportCfg.password;
-  const blob=new Blob([JSON.stringify({cfg:exportCfg,kurse,kategorien,dims:DIMS},null,2)],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-  a.download=`kurswahl-${(cfg.schuljahr||'export').replace('/','_')}.json`;a.click();toast('Exportiert.');
-}
-
-// ═══════════════════════════════════
-// TOAST
-// ═══════════════════════════════════
-function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
 
 // ═══════════════════════════════════
 // INIT
@@ -1904,8 +1037,7 @@ function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t
 document.addEventListener('DOMContentLoaded',async()=>{
   loadData();applyConfig();
 
-  // Load config from remote URL if set (always, unless admin is active)
-  const isAdminSession=sessionStorage.getItem('kw_view')==='admin';
+  // Kursangebot online laden
   // Vorschau aus «Kurse verwalten»: zeigt den neuen Stand nur auf diesem Gerät und speichert nichts
   let vorschau=null;
   if(/[?&]vorschau/.test(location.search)){try{vorschau=JSON.parse(localStorage.getItem('kw_vorschau'));}catch(e){}}
@@ -1914,19 +1046,18 @@ document.addEventListener('DOMContentLoaded',async()=>{
     b.style.cssText='background:#ffebee;color:#7f1313;padding:10px 16px;text-align:center;font-size:.9rem;font-weight:600';document.body.prepend(b);
   }
   if(vorschau&&vorschau.kurse){
-    const url=cfg.configUrl,pw=cfg.password;
-    kurse=vorschau.kurse;cfg={...vorschau.cfg,configUrl:url,password:pw};kategorien=vorschau.kategorien;DIMS=vorschau.dims;texteAnpassen();applyConfig();
+    const url=cfg.configUrl;
+    kurse=vorschau.kurse;cfg={...vorschau.cfg,configUrl:url};kategorien=vorschau.kategorien;DIMS=vorschau.dims;texteAnpassen();applyConfig();
     const b=document.createElement('div');b.textContent='Vorschau: So sieht die Kurswahl aus, wenn du sie veröffentlichst. Zettel aus der Vorschau zählen nicht.';
     b.style.cssText='background:#fff3cd;color:#5c4400;padding:10px 16px;text-align:center;font-size:.9rem;font-weight:600;position:relative;z-index:5';document.body.prepend(b);
-  }else if(cfg.configUrl&&!isAdminSession){
+  }else if(cfg.configUrl){
     try{
       const res=await fetch(cfg.configUrl+'?v='+Date.now());
       if(res.ok){
         const d=await res.json();
         const savedConfigUrl=cfg.configUrl;
-        const savedPassword=cfg.password;
         if(d.kurse) kurse=d.kurse;
-        if(d.cfg){cfg=d.cfg;cfg.configUrl=savedConfigUrl;cfg.password=savedPassword;}
+        if(d.cfg){cfg=d.cfg;cfg.configUrl=savedConfigUrl;}
         if(d.kategorien) kategorien=d.kategorien;
         if(d.dims) DIMS=d.dims;
         texteAnpassen();
@@ -1996,22 +1127,10 @@ document.addEventListener('DOMContentLoaded',async()=>{
     }catch(e){console.log('No valid state in URL');}
   }
 
-  const savedView=sessionStorage.getItem('kw_view');
-  if(savedView==='admin'){
-    const savedFilter=sessionStorage.getItem('kw_filter');
-    if(savedFilter) aFilter=savedFilter;
-    // Skip student view init, go directly to admin
-    ['student','admin','login'].forEach(x=>document.getElementById('view-'+x).classList.toggle('active',x==='admin'));
-    renderAAll();renderSettings();
-    const savedTab=sessionStorage.getItem('kw_tab')||'settings';
-    const tabBtn=document.querySelector(`.tab-btn[onclick*="'${savedTab}'"]`);
-    if(tabBtn) showATab(savedTab,tabBtn);
-  } else {
-    showView('student');
-  }
+  starteAnsicht();
 
   // Show welcome on first visit
-  if(!window.location.hash&&!sessionStorage.getItem('kw_welcomed')&&savedView!=='admin'){
+  if(!window.location.hash&&!sessionStorage.getItem('kw_welcomed')){
     showWelcome();
   }
   if(window.location.hash){
