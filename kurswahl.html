@@ -1067,8 +1067,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
     }catch(e){console.log('Config URL nicht erreichbar, verwende LocalStorage.');}
   }
 
-  // Load state from URL hash if present (QR code scan)
-  let loadedFromHash=false;
+  // Wahl aus dem QR-Code laden
   const zettel=window.location.hash?leseCode(window.location.hash,kurse.filter(k=>k.aktiv)):null;
   if(zettel){
     ss.klasse=zettel.k;initSelectionState();
@@ -1078,79 +1077,25 @@ document.addEventListener('DOMContentLoaded',async()=>{
     });
     ss.stern=zettel.stern;
     DIMS.forEach((d,i)=>{const x=zettel.sl[i];if(x!==undefined&&x!=='9'){ss.sliders[d.key]=+x*25;ss.ok[d.key]=true;}});
-    loadedFromHash=true;
-  } else if(window.location.hash){
-    try{
-      const b64=window.location.hash.slice(1);
-      const json=decodeURIComponent(escape(atob(b64)));
-      const state=JSON.parse(json);
-      if(state.k&&state.h){
-        const ak=kurse.filter(k=>k.aktiv);
-        ss.klasse=state.k;
-        initSelectionState();
-        const kats=getSortedKats().filter(k=>k.aktiv!==false);
-        // Build shortKey -> katId mapping (same logic as buildStateURL)
-        const usedShorts=new Set(), shortToId={};
-        kats.forEach(kat=>{
-          let s=kat.id.slice(0,2), len=2;
-          while(usedShorts.has(s)) s=kat.id.slice(0,++len);
-          shortToId[s]=kat.id; usedShorts.add(s);
-        });
-        kats.forEach(kat=>{
-          const sk=Object.keys(shortToId).find(k=>shortToId[k]===kat.id)||kat.id;
-          const katKurse=ak.filter(k=>k.katId===kat.id);
-          const toName=i=>katKurse[i]?.name;
-          const hv=state.h[sk]??state.h[kat.id];
-          const ev=state.e?.[sk]??state.e?.[kat.id];
-          if(hv!==undefined){
-            if(Array.isArray(hv)) ss.haupt[kat.id]=hv.map(toName).filter(Boolean);
-            else if(typeof hv==='number') ss.haupt[kat.id]=toName(hv)||null;
-          }
-          if(ev!==undefined){
-            if(Array.isArray(ev)) ss.ersatz[kat.id]=ev.map(toName).filter(Boolean);
-            else if(typeof ev==='number') ss.ersatz[kat.id]=toName(ev)||null;
-          }
-        });
-        DIMS.forEach(d=>ss.ok[d.key]=true);
-        ss.stern=state.st||null;
-        loadedFromHash=true;
-        if(state.sl){
-          if(typeof state.sl==='string'){
-            // Compact format: base64 encoded chars
-            const dimKeys=DIMS.map(d=>d.key);
-            const bytes=atob(state.sl).split('').map(c=>c.charCodeAt(0));
-            dimKeys.forEach((k,i)=>{if(bytes[i]!==undefined)ss.sliders[k]=bytes[i];});
-          } else {
-            ss.sliders=state.sl;
-          }
-        }
-      }
-    }catch(e){console.log('No valid state in URL');}
   }
 
   starteAnsicht();
 
   // Show welcome on first visit
-  if(!window.location.hash&&!sessionStorage.getItem('kw_welcomed')){
+  if(!zettel&&!sessionStorage.getItem('kw_welcomed')){
     showWelcome();
   }
-  if(window.location.hash){
-    const btn=document.getElementById('btn-restart');
-    if(btn) btn.style.display='';
-  }
-
-  if(loadedFromHash){
-    const state=zettel||JSON.parse(decodeURIComponent(escape(atob(window.location.hash.slice(1)))));
-    if(state.vn) document.getElementById('inp-vn').value=state.vn;
-    if(state.nn) document.getElementById('inp-nn').value=state.nn;
-    fuelleKlassen(state.kl||'');
+  if(zettel){
+    document.getElementById('inp-vn').value=zettel.vn;
+    document.getElementById('inp-nn').value=zettel.nn;
+    fuelleKlassen(zettel.kl);
     maxStep=4;
     sGoTo(4);
     buildSliders();
     renderClassButtons();
     updateMeta();
     updatePdfBtn();
-    if(zettel&&zettel.unbekannt.length){sGoTo(3);alert('Mindestens ein Kurs auf deinem Zettel wird nicht mehr angeboten. Bitte wähle neu.');}
+    if(zettel.unbekannt.length){sGoTo(3);alert('Mindestens ein Kurs auf deinem Zettel wird nicht mehr angeboten. Bitte wähle neu.');}
   }
 });
 </script>
