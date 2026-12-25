@@ -9,7 +9,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
-:root{--bg:#f5f2eb;--card:#fff;--ink:#1a1814;--muted:#7a7369;--accent:#2d6a4f;--accent2:#e07a3a;--danger:#c0392b;--ersatz-c:#888;--border:#ddd8ce;--shadow:0 2px 16px rgba(0,0,0,.07);}
+:root{--bg:#f5f2eb;--card:#fff;--ink:#1a1814;--muted:#7a7369;--accent:#2d6a4f;--accent2:#e07a3a;--ersatz-c:#888;--border:#ddd8ce;--shadow:0 2px 16px rgba(0,0,0,.07);}
 *{box-sizing:border-box;margin:0;padding:0;}
 body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;}
 header{background:var(--ink);color:#f5f2eb;padding:20px 0;display:flex;align-items:center;}
@@ -113,6 +113,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 .summary-table tr.cat-first td{border-top:1px solid #f0ede7;}
 .summary-table tr:last-child td{border-bottom:none;}
 
+.cat-badge{display:inline-block;font-size:.64rem;font-weight:700;padding:3px 7px;border-radius:20px;white-space:normal;word-break:break-word;max-width:100%;}
 /* MODAL */
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s;}
 .modal-bg.open{opacity:1;pointer-events:all;}
