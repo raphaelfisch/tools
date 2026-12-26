@@ -82,6 +82,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 @media(max-width:480px){.course-checks{flex:1 1 100%;}}
 .course-info{flex:1;min-width:0;}
 .course-name{font-weight:600;font-size:.87rem;margin-bottom:2px;}
+.doppel{font-size:.75rem;font-weight:700;color:#8a4b00;margin:2px 0;line-height:1.35}#info-doppel .doppel{font-size:.85rem;margin-bottom:12px}
 .course-desc{font-size:.73rem;color:var(--muted);line-height:1.35;}
 .course-checks{display:flex;flex-direction:column;gap:5px;flex-shrink:0;}
 .cbox-wrap{display:flex;align-items:center;gap:5px;cursor:pointer;padding:3px 6px;border-radius:6px;white-space:nowrap;}
@@ -210,6 +211,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
   <div class="modal" style="max-width:500px">
     <h2 id="info-name" style="margin-bottom:8px"></h2>
     <div id="info-voraus" style="font-size:.82rem;color:var(--muted);margin-bottom:16px;font-style:italic"></div>
+    <div id="info-doppel"></div>
     <div id="info-desc" style="font-size:.875rem;line-height:1.6;color:var(--ink)"></div>
     <div class="modal-footer"><button class="btn btn-primary" onclick="closeInfo()">Schliessen</button></div>
   </div>
@@ -542,6 +544,11 @@ function tippHtml(k,isPflicht){
   return e.g.length&&!v.gleich?`<div class="tipp leise">${v.best?'Passt auch':'Passt'}: ${t(e.g)}</div>`:'';
 }
 function setStern(name,an){ss.stern=an?name:null;renderCourses();}
+// Hinweis bei freien Kursen mit 2 Lektionen, nur in der 3. Sek (dort gibt es freie Hauptwahlen)
+function doppelHtml(k){
+  const fr=(cfg.freiRules||DEFAULT_CFG.freiRules)[ss.klasse]||{haupt:3};
+  return Number(k.lekt)===2&&fr.haupt>0&&!isPflichtForKlasse(k.katId,ss.klasse)?'<div class="doppel">Zählt 2 Lektionen. Du erhältst dazu in der Regel noch 1 weiteren freien Kurs.</div>':'';
+}
 function renderKatSection(kat,liste,isPflicht,fr){
   const katKurse=liste.filter(k=>k.katId===kat.id);
   if(!katKurse.length)return'';
@@ -561,7 +568,7 @@ function renderKatSection(kat,liste,isPflicht,fr){
     const esc=k.name.replace(/'/g,"\\'");
     html+=`<div class="${cls}" onclick="openInfo('${esc}')" style="${style}">
       <div class="course-info">
-        <div class="course-name">${k.name}</div>
+        <div class="course-name">${k.name}</div>${doppelHtml(k)}
         <div class="course-desc">${k.desc}</div>${tippHtml(k,isPflicht)}
       </div>
       <div class="course-checks" onclick="event.stopPropagation()">
@@ -1021,6 +1028,7 @@ function openInfo(name){
   const k=kurse.find(c=>c.name===name);if(!k)return;
   document.getElementById('info-name').textContent=k.name;
   document.getElementById('info-voraus').textContent=k.voraus?'Voraussetzung: '+k.voraus:'';
+  document.getElementById('info-doppel').innerHTML=doppelHtml(k);
   document.getElementById('info-desc').textContent=k.descLang||k.desc||'';
   document.getElementById('info-bg').classList.add('open');
 }
