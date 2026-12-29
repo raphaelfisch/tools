@@ -852,11 +852,15 @@ async function generatePDF(){
     }
   });
 
+  // Viele Kurse gewählt: Zeilen enger, damit die Unterschriften auf der Seite Platz haben
+  doc.setFont('Zettel','normal');doc.setFontSize(10);
+  const zeilen=body.reduce((s,r)=>s+Math.max(...r.slice(-2).map(c=>doc.splitTextToSize(c.content||' ',58).length)),0);
+  const abstand=Math.max(0.5,Math.min(4,(122-zeilen*4.1)/body.length/2));
   doc.autoTable({
     startY:y,
     head:[[{content:'Kategorie',styles:{halign:'center'}},'Möchte ich','Wäre auch gut']],
     body,
-    styles:{font:'Zettel',fontSize:10,cellPadding:{top:4,bottom:4,left:4,right:4},lineWidth:0},
+    styles:{font:'Zettel',fontSize:10,cellPadding:{top:abstand,bottom:abstand,left:4,right:4},lineWidth:0},
     headStyles:{fillColor:[245,242,235],textColor:[122,115,105],fontStyle:'bold',fontSize:8.5,cellPadding:{top:3,bottom:3,left:4,right:4},
       lineWidth:0,
     },
@@ -910,6 +914,11 @@ async function generatePDF(){
   });
 
   y=doc.lastAutoTable.finalY+8;
+  // Bei freien Kursen: Es werden nicht alle gewählten Kurse zugeteilt
+  if(!isFreiwillig){
+    doc.setFont('Zettel','bold');doc.setFontSize(9.5);doc.setTextColor(26,24,20);
+    doc.text('Zugeteilt werden in der Regel 2 Lektionen der freien Kurse.',ml,y);y+=5;
+  }
 
   // Second table for freiwillig courses
   if(isFreiwillig&&bodyFrei.length>0){
