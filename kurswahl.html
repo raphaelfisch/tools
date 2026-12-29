@@ -586,7 +586,7 @@ function setStern(name,an){ss.stern=an?name:null;renderCourses();}
 // Hinweis bei freien Kursen mit 2 Lektionen, nur in der 3. Sek (dort gibt es freie Hauptwahlen)
 function doppelHtml(k){
   const fr=(cfg.freiRules||DEFAULT_CFG.freiRules)[ss.klasse]||{haupt:3};
-  return Number(k.lekt)===2&&fr.haupt>0&&!isPflichtForKlasse(k.katId,ss.klasse)?'<div class="doppel">Zählt 2 Lektionen. Du erhältst dazu in der Regel noch 1 weiteren freien Kurs.</div>':'';
+  return Number(k.lekt)===2&&fr.haupt>0&&!isPflichtForKlasse(k.katId,ss.klasse)?'<div class="doppel">Zählt 2 Lektionen. Erhältst du diesen Kurs, kommt in der Regel kein weiterer freier Kurs dazu.</div>':'';
 }
 function renderKatSection(kat,liste,isPflicht,fr){
   const katKurse=liste.filter(k=>k.katId===kat.id);
@@ -649,7 +649,7 @@ function renderCourses(){
     const titleColor=isFreiwillig?'var(--muted)':'#4a7a4a';
     html+=`<div style="${freiStyle}">
       <div style="font-size:var(--klein);font-weight:600;color:${titleColor};margin-bottom:4px">${freiBlockTitle}</div>
-      <div style="font-size:var(--klein);color:var(--muted);margin-bottom:14px">Die Kurse können aus beliebigen Kategorien gewählt werden.</div>`;
+      <div style="font-size:var(--klein);color:var(--muted);margin-bottom:14px">${isFreiwillig?'':'Du erhältst davon in der Regel 2 Lektionen, also nicht alle Kurse, die du wählst. '}Die Kurse können aus beliebigen Kategorien gewählt werden.</div>`;
     freiKats.forEach(kat=>{html+=renderKatSection(kat,ak,false,freiRules);});
     html+=`</div>`;
   }
