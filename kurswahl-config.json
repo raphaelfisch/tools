@@ -45,7 +45,7 @@
       }
     },
     "baseUrl": "https://raphaelfisch.github.io/tools/kurswahl.html",
-    "abgabeText": "Speichere dieses PDF auf deiner OneDrive ab und sende es per Mail deiner Klassenlehrperson.",
+    "abgabeText": "Besprich deine Wahl mit deiner Klassenlehrperson. Drucke danach diesen Zettel aus, unterschreibe ihn zusammen mit deinen Eltern und gib ihn deiner Klassenlehrperson ab.",
     "hinweisText": "Mit der Abgabe des unterschriebenen Zettels ist die Kurswahl fix. Danach sind keine Änderungen mehr möglich. Über Ausnahmen entscheidet nur die Schulleitung. Änderungen von Hand auf dem Zettel zählen nicht: Ändere die Wahl vor der Abgabe im Tool und drucke den Zettel neu aus.",
     "welcomeText": "Hier findest du heraus, welche Kurse zu dir passen könnten. Die Prozent-Anzeige zeigt dir, wie gut ein Kurs zu deinen Antworten passt – aber verlasse dich nicht nur darauf!\n\nLies die Kursbeschreibungen genau durch, sprich mit deinen Eltern darüber und frag deine Lehrperson wenn du unsicher bist.\n\nWähle sorgfältig: Nach der Abgabe ist deine Wahl fix.\n\nViel Spass beim Entdecken! 🎉",
     "configUrl": "https://raphaelfisch.github.io/tools/kurswahl-config.json"

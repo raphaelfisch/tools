@@ -272,7 +272,7 @@ const DEFAULT_KATEGORIEN = [
 
 const DEFAULT_CFG = {
   titel:"Kursprogramm 2026/27", schuljahr:"2026/27", schulname:"Sekundarschulzentrum Ägelsee", baseUrl:"https://raphaelfisch.github.io/tools/kurswahl.html", configUrl:"https://raphaelfisch.github.io/tools/kurswahl-config.json",
-  abgabeText:"Speichere dieses PDF auf deiner OneDrive ab und besprich es mit deiner Klassenlehrperson.",
+  abgabeText:"Besprich deine Wahl mit deiner Klassenlehrperson. Drucke danach diesen Zettel aus, unterschreibe ihn zusammen mit deinen Eltern und gib ihn deiner Klassenlehrperson ab.",
   hinweisText:"Mit der Abgabe des unterschriebenen Zettels ist die Kurswahl fix. Danach sind keine Änderungen mehr möglich. Über Ausnahmen entscheidet nur die Schulleitung. Änderungen von Hand auf dem Zettel zählen nicht: Ändere die Wahl vor der Abgabe im Tool und drucke den Zettel neu aus.",
   welcomeText:"Hier findest du heraus, welche Kurse zu dir passen könnten. Die Prozent-Anzeige zeigt dir, wie gut ein Kurs zu deinen Antworten passt – aber verlasse dich nicht nur darauf!\n\nLies die Kursbeschreibungen genau durch, sprich mit deinen Eltern darüber und frag deine Lehrperson wenn du unsicher bist.\n\nWähle sorgfältig: Nach der Abgabe ist deine Wahl fix.\n\nViel Spass beim Entdecken!",
   klassen:[{"nr": 1, "label": "1. Klasse", "aktiv": false}, {"nr": 2, "label": "2. Klasse", "aktiv": true}, {"nr": 3, "label": "3. Klasse", "aktiv": true}],
@@ -351,7 +351,7 @@ function texteAnpassen(){
   }
   if(cfg.welcomeText)cfg.welcomeText=cfg.welcomeText.replace(/\s*🎉/gu,'');
   if(cfg.welcomeText)cfg.welcomeText=cfg.welcomeText.replace(/Die Prozent-Anzeige[^!\n]*!/,'Bei den Kursen siehst du, was zu deinen Antworten passt. Das ist nur eine Idee – wählen kannst du jeden Kurs!');
-  if(/^Speichere dieses PDF auf deiner OneDrive ab/.test(cfg.abgabeText||''))cfg.abgabeText='Drucke diesen Zettel aus, unterschreibe ihn zusammen mit deinen Eltern und gib ihn deiner Klassenlehrperson ab.';
+  if(/^Speichere dieses PDF auf deiner OneDrive ab/.test(cfg.abgabeText||''))cfg.abgabeText='Besprich deine Wahl mit deiner Klassenlehrperson. Drucke danach diesen Zettel aus, unterschreibe ihn zusammen mit deinen Eltern und gib ihn deiner Klassenlehrperson ab.';
   if(/^Die Kurswahl ist verbindlich\..*bewilligt\.$/.test(cfg.hinweisText||''))cfg.hinweisText+=' Änderungen von Hand auf dem Zettel zählen nicht: Ändere die Wahl im Tool und drucke den Zettel neu aus.';
 }
 function loadData(){
@@ -364,7 +364,7 @@ function loadData(){
   if(cfg.titel==='Kurswahl 2026/27') cfg.titel='Kursprogramm 2026/27';
   if(!cfg.baseUrl) cfg.baseUrl='https://raphaelfisch.github.io/tools/kurswahl.html';
   if(cfg.schulname==='Sekundarschulzentrum') cfg.schulname='Sekundarschulzentrum Ägelsee';
-  if(!cfg.abgabeText) cfg.abgabeText='Speichere dieses PDF auf deiner OneDrive ab und besprich es mit deiner Klassenlehrperson.';
+  if(!cfg.abgabeText) cfg.abgabeText='Besprich deine Wahl mit deiner Klassenlehrperson. Drucke danach diesen Zettel aus, unterschreibe ihn zusammen mit deinen Eltern und gib ihn deiner Klassenlehrperson ab.';
   if(!cfg.hinweisText) cfg.hinweisText='Mit der Abgabe des unterschriebenen Zettels ist die Kurswahl fix. Danach sind keine Änderungen mehr möglich. Über Ausnahmen entscheidet nur die Schulleitung. Änderungen von Hand auf dem Zettel zählen nicht: Ändere die Wahl vor der Abgabe im Tool und drucke den Zettel neu aus.';
   if(!cfg.welcomeText) cfg.welcomeText='Hier findest du heraus, welche Kurse zu dir passen könnten. Die Prozent-Anzeige zeigt dir, wie gut ein Kurs zu deinen Antworten passt – aber verlasse dich nicht nur darauf!\n\nLies die Kursbeschreibungen genau durch, sprich mit deinen Eltern darüber und frag deine Lehrperson wenn du unsicher bist.\n\nWähle sorgfältig: Nach der Abgabe ist deine Wahl fix.\n\nViel Spass beim Entdecken!';
   texteAnpassen();
@@ -775,7 +775,7 @@ function renderSummary(){
   } else {
     freiTable.style.display='none';
   }
-  const text=cfg.abgabeText||'Speichere dieses PDF auf deiner OneDrive ab und besprich es mit deiner Klassenlehrperson.';
+  const text=cfg.abgabeText||'Besprich deine Wahl mit deiner Klassenlehrperson. Drucke danach diesen Zettel aus, unterschreibe ihn zusammen mit deinen Eltern und gib ihn deiner Klassenlehrperson ab.';
   document.getElementById('confirm-box').innerHTML=`Alle Pflichtbedingungen erfüllt. ${text}`;
   const hinweisBox=document.getElementById('hinweis-box');
   if(hinweisBox){
@@ -959,7 +959,7 @@ async function generatePDF(){
     });
     y=doc.lastAutoTable.finalY+8;
   }
-  const abgabeText=cfg.abgabeText||'Speichere dieses PDF auf deiner OneDrive ab und besprich es mit deiner Klassenlehrperson.';
+  const abgabeText=cfg.abgabeText||'Besprich deine Wahl mit deiner Klassenlehrperson. Drucke danach diesen Zettel aus, unterschreibe ihn zusammen mit deinen Eltern und gib ihn deiner Klassenlehrperson ab.';
   const fullGreenText=`Alle Pflichtbedingungen erfüllt. ${abgabeText}`;
   doc.setFont('Zettel','normal');
   doc.setFontSize(9);
